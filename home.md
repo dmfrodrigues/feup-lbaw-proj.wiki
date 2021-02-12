@@ -65,7 +65,9 @@ Changes made to the first submission:
 GROUP2174, DD/MM/2021
 
 Diogo Miguel Ferreira Rodrigues, up201806429@fe.up.pt
+
 João António Cardoso Vieira e Basto de Sousa, up201806613@fe.up.pt
+
 Leonor Martins de Sousa, up201705377@fe.up.pt
+
 Rafael Soares Ribeiro, up201806330@fe.up.pt
-...
