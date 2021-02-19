@@ -16,8 +16,8 @@ The auctions displayed to the users can be filtered based on a number of search 
 The auction system automatically manages the biddings deadlines, optionally preventing last second bids by setting a timer between bids of the same user, and determining the winning bid when the auction has ended. Alternatively, the auction can be stopped manually by any of the administrators/moderators, who can also ban users and delete content if needed.
 
 There are 3 main profiles, with different permission levels: visitor, authenticated and administrator.
-- A visitor (non authenticated user) only allows access to public information, such as public auctions and user profiles.
-- An authenticated user comprises the 2 sides of an auction: bidder and auctioneer. In general, this rank accumulates the visitor permissions with the possibility to create auctions (auctioneer sub-rank) and to participate in public auctions, as well as private auctions to which the user has been invited to (bidder sub-rank).
+- A visitor (non authenticated user) is only allowed access to public information, such as public auctions and user profiles.
+- An authenticated user comprises the 2 sides of an auction: bidder and seller. In general, this rank accumulates the visitor permissions with the possibility to create auctions (seller sub-rank) and to participate in public auctions, as well as private auctions to which the user has been invited to (bidder sub-rank).
 - A moderator can delete comments and ban users to keep interactions within the Terms of Service.
 An administrator combines the previous roles’ permissions with the ability to access, modify and delete all information stored by the information system.
 
