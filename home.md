@@ -7,9 +7,9 @@ In this project, we will develop an information system with a web interface to s
 
 This platform meets the existing demand of vehicle sellers/buyers, being a practical solution for sellers to get their product to more customers and buyers to have a wider range of options.
 
-In general terms, in this auction house, it will be possible to create, sign in and edit account details, to auction any type of vehicle in public or private auctions, to filter and bid on existing auctions, and interact among other users (via chat/auction-specific comment section).
+In general terms, in this auction house, it will be possible to create, sign in and edit account details, to auction any type of vehicle in public or private auctions, to filter and bid on existing auctions, and interact among users (via auction-specific comment section).
 
-Authenticated users can administer their accounts and mark their favorite auctions as well as interact with each other via chat and in the comment section.
+Authenticated users can administer their accounts and mark their favorite auctions as well as interact with each other via the comment section of auctions.
 
 The auctions displayed to the users can be filtered based on a number of search options: brand, year, category (e.g., antique, budget, sports), horsepower, starting/current bid, starting date, and condition (Mint, Clean, Average, Rough).
 
