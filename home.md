@@ -2,11 +2,24 @@
 # ER: Requirements Specification Component
 Project vision
 
-## A1: Project Name
-Goals, business context and environment.
-Motivation.
-Main features.
-User profiles.
+## A1: Tokyo Drift Auction House
+In this project, we will develop an information system with a web interface to support an online car auction house.
+
+This platform meets the existing demand of vehicle sellers/buyers, being a practical solution for sellers to get their product to more customers and buyers to have a wider range of options.
+
+In general terms, in this auction house, it will be possible to create, sign in and edit account details, to auction any type of vehicle in public or private auctions, to filter and bid on existing auctions, and interact among other users (via chat/auction-specific comment section).
+
+Authenticated users can administer their accounts and mark their favorite auctions as well as interact with each other via chat and in the comment section.
+
+The auctions displayed to the users can be filtered based on a number of search options: brand, year, category (e.g., antique, budget, sports), horsepower, starting/current bid, starting date, and condition (Mint, Clean, Average, Rough).
+
+The auction system automatically manages the biddings deadlines, optionally preventing last second bids by setting a timer between bids of the same user, and determining the winning bid when the auction has ended. Alternatively, the auction can be stopped manually by any of the administrators/moderators, who can also ban users and delete content if needed.
+
+There are 3 main profiles, with different permission levels: visitor, authenticated and administrator.
+- A visitor (non authenticated user) only allows access to public information, such as public auctions and user profiles.
+- An authenticated user comprises the 2 sides of an auction: bidder and auctioneer. In general, this rank accumulates the visitor permissions with the possibility to create auctions (auctioneer sub-rank) and to participate in public auctions, as well as private auctions to which the user has been invited to (bidder sub-rank).
+- A moderator can delete comments and ban users to keep interactions within the Terms of Service.
+An administrator combines the previous roles’ permissions with the ability to access, modify and delete all information stored by the information system.
 
 ## A2: Actors and User stories
 Brief presentation of the product.
