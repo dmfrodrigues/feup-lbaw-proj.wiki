@@ -11,38 +11,184 @@ In general terms, in this auction house, it will be possible to create, sign in 
 
 Authenticated users can administer their accounts and mark their favorite auctions as well as interact with each other via the comment section of auctions.
 
-The auctions displayed to the users can be filtered based on a number of search options: brand, year, category (e.g., antique, budget, sports), horsepower, starting/current bid, starting date, and condition (Mint, Clean, Average, Rough).
+The auctions displayed to the users can be filtered based on a number of search options: brand, year, category (e.g., antique, budget, sports), horsepower, starting/current bid, starting date, location and condition (Mint, Clean, Average, Rough).
 
 The auction system automatically manages the biddings deadlines, optionally preventing last second bids by setting a timer between bids of the same user, and determining the winning bid when the auction has ended. Alternatively, the auction can be stopped manually by any of the administrators/moderators, who can also ban users and delete content if needed.
 
-There are 3 main profiles, with different permission levels: visitor, authenticated and administrator.
-- A visitor (non authenticated user) is only allowed access to public information, such as public auctions and user profiles.
-- An authenticated user comprises the 2 sides of an auction: bidder and seller. In general, this rank accumulates the visitor permissions with the possibility to create auctions (seller sub-rank) and to participate in public auctions, as well as private auctions to which the user has been invited to (bidder sub-rank).
+There are 4 main profiles, with different permission levels: visitor, authenticated, moderator and administrator.
+- A visitor (non authenticated user) is only allowed access to public information, such as public auctions.
+- An authenticated user comprises the 2 sides of an auction: buyer and seller. In general, this rank accumulates the visitor permissions with the possibility to see user profiles, create auctions (seller sub-rank) and to participate in public auctions, as well as private auctions to which the user has been invited to (buyer sub-rank).
 - A moderator can delete comments and ban users to keep interactions within the Terms of Service.
-An administrator combines the previous roles’ permissions with the ability to access, modify and delete all information stored by the information system.
+- An administrator combines the previous roles’ permissions with the ability to access, modify and delete all information stored by the information system.
 
-## A2: Actors and User stories
-Brief presentation of the product.
-Brief presentation of the artefact goals.
 
-### 1. Actors
-Diagram identifying actors and their relationships.
-Table identifying actors, including a brief description and examples.
+# A2 **Actors and User stories**
 
-### 2. User Stories
-User stories organized by actor.
-For each actor, a table containing a line for each user story, and for each user story: an identifier, a name, a priority, and a description (following the recommended structure).
+This artifact contains the specification of the actors and their users stories, serving as agile documentation of project requirements.
 
-#### 2.1. Actor 1
-#### 2.2. Actor 2
-#### 2.N. Actor n
-### 3. Supplementary Requirements
-Annex including business rules, technical requirements, and restrictions.
-For each subsection, a table containing identifiers, names, and descriptions for each requirement.
 
-#### 3.1. Business rules
-#### 3.2. Technical requirements
-#### 3.3. Restrictions
+## Actors
+
+Actors are represented in Figure 1 and described in Table 1.
+
+<img height="400" src="uploads/132f80434eab3297a5c86d486ea9a61b/actors.svg">
+
+**Figure 1.** Actors
+
+| Identifier | Description | Examples |
+| -------- | -------- | -------- |
+| Person | Generic “person” that has access to public information. | n/a |
+| Visitor | Non authenticated “person” that can register and/or sign-in. | n/a |
+| User | An authenticated user that has an account that they can administer; has personal data, namely username, name, email, profile picture (optional), cellphone (optional) and address (optional). | dmfr |
+| Buyer | Authenticated user that can participate in auctions as a buyer (i.e., can bid, comment and chat). | dmfr |
+| Seller | Authenticated user that can can create an auction (pays fee). | ClassicDrifters |
+| Owner | Seller that is an owner of an item being auctioned and that can configure or cancel an auction they created. | ClassicDrifters |
+| AuctionMod | Authenticated user that is responsible for some of the system contents. Can moderate a public or private auction they were assigned to. | mrJones |
+| GlobalMod | Authenticated user that iAuthenticated user that is responsible for part of the system contents. Can moderate all public and private auctions. | mrJames |
+| Admin | Authenticated user that is responsible for managing users, auctions, comments and website contents. | admin |
+| AuthAPI | External Authentication API that can be used for sign-up, sign-in and logout. | Google |
+| MapsAPI | External API for map visualization. | Google |
+
+**Table 1.** Actors’ description
+
+
+## User Stories
+
+### Person
+
+| ID   | Name     | Priority | Description |
+|------|----------|----------|-------------|
+| US01 | See Home | high     | As a *Person*, I want to access the Home page, so that I can see a brief presentation of the website. |
+| US02 | See About | high | As a *Person*, I want to access the About page, so that I can see a longer presentation of the website. |
+| US03 | See Contacts | high | As a *Person*, I want to access the Contacts page, so that I can ask a question about the website or report a technical issue. |
+| US04 | See ToS | high | As a *Person*, I want to access the Terms of Service (ToS), so that I am fully aware of the rules I must obey to use this website. |
+| US05 | Public auction info | high | As a *Person*, I want to see the public information of an auction so that I can see if it interests me, and sign-in/sign-up to participate. |
+| US06 | Search | high | As a *Person*, I want to search the website using a particular feature/set of features, so that I can find what I want to buy. |
+| US07 | See public profiles | low | As a *Person*, I want to see a public profile so that I can check who’s on the platform. |
+| US08 | Search by location | low | As a *Person, *I want to see the cars that match a search query on the map around me, so that I can see which auctions are closer to me. |
+
+**Table 2.** Person’s user stories
+
+### Visitor
+
+| ID | Name | Priority | Description |
+|----|------|----------|-------------|
+| US11 | Sign-up | high | As a *Visitor*, I want to register into the system, so that I can authenticate into the system. |
+| US12 | Sign-in | high | As a *Visitor*, I want to authenticate into the system, so that I can participate in auctions. |
+| US13 | Sign-up using API | low | As a *Visitor*, I want to register into the system using my Google account, so that I can authenticate into the system. |
+| US14 | Sign-in using API | low | As a *Visitor*, I want to authenticate into the system using my Google account, so that I can participate in auctions. |
+
+**Table 3.** Visitor user stories
+
+### User
+
+| ID | Name | Priority | Description |
+| -------- | -------- | -------- | -------- |
+| US21 | Profile | high | As a *User*, I want to view and edit my profile, so that I can keep it updated. |
+| US22 | Others' profiles | high | As a *User*, I want to view and edit my profile, so that I can keep it updated.
+| US23 | Comment | high | As a *User*, I want to comment on a given auction, so that I can better engage with the seller/buyers on a long time frame.
+| US24 | Logout | high | As a *User*, I want to logout, so that I can leave the system in a safe way.
+| US25 | Favorite | high | As a *User*, I want to add auctions to my favorites list, so that I can easily find them.
+| US26 | Become seller | medium | As a *User*, I want to become a seller, by paying a monthly fee, so that I can create new auctions.
+| US27 | Privacy of Profile | low | As a *User*, I want to make my profile private or public, so that I can control who sees my information.
+| US28 | Chat | low | As a *User*, I want to chat in real time with other people at an auction so that I can better engage with the seller/buyers.
+
+**Table 4.** User’s user stories
+
+### Buyer
+
+| ID   | Name | Priority | Description |
+|------|------|----------|-------------|
+| US31 | Bid  | high     | As a *Buyer*, I want to bid on an item, so that I can try to acquire it. |
+
+**Table 5.** Buyer’s user stories
+
+### Seller
+
+| ID   | Name | Priority | Description |
+|------|------|----------|-------------|
+| US41 | Create auction | high | As a *Seller*, I want to create a new auction, so that I can sell an item I own. |
+
+**Table 6.** Seller’s user stories
+
+### Owner
+
+| ID | Name | Priority | Description |
+| -- | ---- | -------- | ----------- |
+| US51 | Edit auction | high | As an *Owner*, I want to edit an auction I own, so that I can add more information on request from buyers. |
+| US52 | Delete auction | high | As an *Owner*, I want to delete an auction I own, so that I can cancel the sale. |
+
+**Table 7.** Owner’s user stories
+
+### AuctionMod
+
+| ID   | Name | Priority | Description |
+|------|------|----------|-------------|
+| US61 | Delete comment | high | As an *AuctionMod*, I want to delete a comment from an auction I moderate, so that auctions are free of comments going against ToS. |
+| US62 | Ban user from auction | high | As an *AuctionMod*, I want to ban a user from joining an auction I moderate, so that I can keep an auction free of trolls on chat or comments. |
+| US63 | Deactivate auction | medium | As an *AuctionMod, *I want to deactivate an ongoing auction, so that I can stop the sale from happening, in the event of seller mistake, item damage or any other reasonable cause. |
+
+**Table 8.** Auction moderator’s user stories
+
+### GlobalMod
+
+| ID | Name | Priority | Description |
+| -- | ---- | -------- | ----------- |
+| US71 | Delete any comment | high | As a *GlobalMod*, I want to delete any comment, so that auctions are free of comments going against ToS. |
+| US72 | Ban user from any auction | high | As a *GlobalMod*, I want to ban any user from joining an auction, so that I can keep an auction free of trolls on chat or comments. |
+| US73 | Ban user from website | high | As a *GlobalMod*, I want to ban a user from using the website for a certain amount of time (possibly a long time), so that I can keep the website free of habitual trolls.|
+
+**Table 9.** Global moderator’s user stories
+
+### Admin
+
+| ID | Name | Priority | Description |
+|----|------|----------|-------------|
+|US81| Create Account | high | As an *Admin*, I want to create a user account for someone else.|
+|US82| Delete Account | high | As an *Admin*, I want to delete a user account.|
+|US83| Change Account Type | high | As an *Admin*, I want to change any account’s type.|
+|US84| Change Pages | medium | As an* Admin*, I want to change the website’s contents so I can keep them updated.|
+|US85| Accept Seller | low | As an *Admin*, I want to accept a user’s request to become a seller.|
+
+**Table 10.** Admin’s user stories
+
+## Supplementary requirements
+
+### Business rules
+
+| ID | Name | Description |
+| -- | ---- | ----------- |
+| BR01 | No Spam | Anti-spam techniques should be employed to avoid auction spam, comment spam or chat spam.|
+| BR02| Owner is Mod | An auction owner is automatically suggested as a moderator for that auction, except if he/she explicitly opts-out.|
+| BR03| Ownership | Owner cannot bid in own auctions.|
+| BR04| Owner Deletion| When an Owner account is deleted, all its auctions are deleted, including ongoing auctions, that are immediately stopped.|
+|BR05| User Deletion | When a User is deleted, his profile data is deleted, but its comments are maintained.|
+| BR06| Auction Creation Date | An auction opening date must be after it’s creation date.|
+| BR07| Auction Closing Date | An auction closing date must be at least 1 hour after the auction’s opening date.|
+| BR08| Delete Auction| An auction can only be deleted by its owner or an admin if it still hasn’t started or if no bids have been made yet.|
+
+**Table 11.** Business rules
+
+
+### Technical requirements
+
+| ID | Name | Description |
+| -- | ---- | ----------- |
+| TR01| Security| The system shall protect information from unauthorised access through the use of an authentication and verification system.|
+| TR02 | Robustness | The system must be prepared to handle and continue operating when runtime errors occur.| 
+| TR03 | Ethics | The system must respect the ethical principles in software development (for example, the password must be stored encrypted to ensure that only the owner knows it).|
+| TR04 | Usability | The system should be simple and easy to use.|
+
+**Table 12.** Technical Requirements
+
+
+### Restrictions
+
+| ID | Name | Description |
+| -- | ---- | ----------- |
+| C01| Deadline| The system should be ready until the end of June. |
+
+**Table 13.** Restrictions
 
 ## A3: User Interface Prototype
 Brief presentation of the product.
