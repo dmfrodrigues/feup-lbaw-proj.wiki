@@ -65,7 +65,7 @@ Actors are represented in Figure 1 and described in Table 1.
 | US05 | Public auction info | high | As a *Person*, I want to see the public information of an auction so that I can see if it interests me, and sign-in/sign-up to participate. |
 | US06 | Search | high | As a *Person*, I want to search the website using a particular feature/set of features, so that I can find what I want to buy. |
 | US07 | See public profiles | low | As a *Person*, I want to see a public profile so that I can check who’s on the platform. |
-| US08 | Search by location | low | As a *Person, *I want to see the cars that match a search query on the map around me, so that I can see which auctions are closer to me. |
+| US08 | Search by location | low | As a *Person*, I want to see the cars that match a search query on the map around me, so that I can see which auctions are closer to me. |
 
 **Table 2.** Person’s user stories
 
@@ -147,7 +147,7 @@ Actors are represented in Figure 1 and described in Table 1.
 |US81| Create Account | high | As an *Admin*, I want to create a user account for someone else.|
 |US82| Delete Account | high | As an *Admin*, I want to delete a user account.|
 |US83| Change Account Type | high | As an *Admin*, I want to change any account’s type.|
-|US84| Change Pages | medium | As an* Admin*, I want to change the website’s contents so I can keep them updated.|
+|US84| Change Pages | medium | As an *Admin*, I want to change the website’s contents so I can keep them updated.|
 |US85| Accept Seller | low | As an *Admin*, I want to accept a user’s request to become a seller.|
 
 **Table 10.** Admin’s user stories
