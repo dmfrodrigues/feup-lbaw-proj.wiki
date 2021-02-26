@@ -44,7 +44,7 @@ Actors are represented in Figure 1 and described in Table 1.
 | Seller | Authenticated user that can can create an auction (pays fee). | ClassicDrifters |
 | Owner | Seller that is an owner of an item being auctioned and that can configure or cancel an auction they created. | ClassicDrifters |
 | AuctionMod | Authenticated user that is responsible for some of the system contents. Can moderate a public or private auction they were assigned to. | mrJones |
-| GlobalMod | Authenticated user that iAuthenticated user that is responsible for part of the system contents. Can moderate all public and private auctions. | mrJames |
+| GlobalMod | Authenticated user that is responsible for part of the system contents. Can moderate all public and private auctions. | mrJames |
 | Admin | Authenticated user that is responsible for managing users, auctions, comments and website contents. | admin |
 | AuthAPI | External Authentication API that can be used for sign-up, sign-in and logout. | Google |
 | MapsAPI | External API for map visualization. | Google |
@@ -126,7 +126,7 @@ Actors are represented in Figure 1 and described in Table 1.
 |------|------|----------|-------------|
 | US61 | Delete comment | high | As an *AuctionMod*, I want to delete a comment from an auction I moderate, so that auctions are free of comments going against ToS. |
 | US62 | Ban user from auction | high | As an *AuctionMod*, I want to ban a user from joining an auction I moderate, so that I can keep an auction free of trolls on chat or comments. |
-| US63 | Deactivate auction | medium | As an *AuctionMod, *I want to deactivate an ongoing auction, so that I can stop the sale from happening, in the event of seller mistake, item damage or any other reasonable cause. |
+| US63 | Deactivate auction | medium | As an *AuctionMod*, I want to deactivate an ongoing auction, so that I can stop the sale from happening, in the event of seller mistake, item damage or any other reasonable cause. |
 
 **Table 8.** Auction moderator’s user stories
 
@@ -192,7 +192,7 @@ Actors are represented in Figure 1 and described in Table 1.
 
 ## A3: User Interface Prototype
 Brief presentation of the product.
-Brief presentation of the artefact goals.
+Brief presentation of the artifact goals.
 
 ### 1. Interface and common features
 Screenshots highlighting the main elements of the interface, for desktop and mobile.
