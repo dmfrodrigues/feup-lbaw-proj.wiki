@@ -41,7 +41,7 @@ Actors are represented in Figure 1 and described in Table 1.
 | Visitor | Non authenticated “person” that can register and/or sign-in. | n/a |
 | User | An authenticated user that has an account that they can administer; has personal data, namely username, name, email, profile picture (optional), cellphone (optional) and address (optional). | dmfr |
 | Buyer | Authenticated user that can participate in auctions as a buyer (i.e., can bid, comment and chat). | dmfr |
-| Seller | Authenticated user that can can create an auction (pays fee). | ClassicDrifters |
+| Seller | Authenticated user that can create an auction (pays fee). | ClassicDrifters |
 | Owner | Seller that is an owner of an item being auctioned and that can configure or cancel an auction they created. | ClassicDrifters |
 | AuctionMod | Authenticated user that is responsible for some of the system contents. Can moderate a public or private auction they were assigned to. | mrJones |
 | GlobalMod | Authenticated user that is responsible for part of the system contents. Can moderate all public and private auctions. | mrJames |
@@ -85,7 +85,7 @@ Actors are represented in Figure 1 and described in Table 1.
 | ID | Name | Priority | Description |
 | -------- | -------- | -------- | -------- |
 | US21 | Profile | high | As a *User*, I want to view and edit my profile, so that I can keep it updated. |
-| US22 | Others' profiles | high | As a *User*, I want to view and edit my profile, so that I can keep it updated.
+| US22 | Others' profiles | high | As a *User*, I want to see the available data on another user so that I can better profile other people during auctions.
 | US23 | Comment | high | As a *User*, I want to comment on a given auction, so that I can better engage with the seller/buyers on a long time frame.
 | US24 | Logout | high | As a *User*, I want to logout, so that I can leave the system in a safe way.
 | US25 | Favorite | high | As a *User*, I want to add auctions to my favorites list, so that I can easily find them.
@@ -187,6 +187,11 @@ Actors are represented in Figure 1 and described in Table 1.
 | ID | Name | Description |
 | -- | ---- | ----------- |
 | C01| Deadline| The system should be ready until the end of June. |
+| C02| Database| At the database level PostgreSQL must be used. |
+| C03| Server  | PHP as a programming language on the server, Laravel as the server framework and NGINX as web server. |
+| C04| Environment | Docker as a virtualization environment. |
+| C05| Version Control| Git for software versioning. |
+| C06| Client  | HTML, CSS, JavaScript as client languages. |
 
 **Table 13.** Restrictions
 
