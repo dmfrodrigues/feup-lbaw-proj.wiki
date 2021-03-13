@@ -196,26 +196,130 @@ Actors are represented in Figure 1 and described in Table 1.
 **Table 13.** Restrictions
 
 ## A3: User Interface Prototype
-Brief presentation of the product.
-Brief presentation of the artifact goals.
+**Tokyo Drift Auction House** is an online caur auction web application based on HTML5, JavaScript and CSS. The user interface was implemented using the [Bootstrap](https://getbootstrap.com/) framework.
 
 ### 1. Interface and common features
-Screenshots highlighting the main elements of the interface, for desktop and mobile.
+
+![image](uploads/78357209d8681e7ff774f829bef98873/image.png)
+**Figure 1.** Interfaces guidelines
+
+1. Logo and name
+2. Navbar
+3. Page Content
+4. Footer
+
+In this figure some characteristics common to all pages are highlighted:
+
+Using Bootstrap's responsive elements we built the interfaces in a bottom up manner that suits various screen sizes, from 19" desktops to 4" smartphones.
+We used a red and dark grey color scheme throughout the whole website, to emphasize clickable elements.
+- The common links to the various pages maintain their position to make the user experience consistent, e.g. the navbar links and logo.
 
 ### 2. Sitemap
 Sitemap presenting the overall structure of the web application.
-Each screen must be identified in the sitemap.
-Multiple pages of the same screen (e.g. student profile in SIGARRA) are presented as page stacks.
+Can be found at the top of the [InVision page](https://projects.invisionapp.com/freehand/document/S4YgX8OXH)
 
 ### 3. Storyboards
 Storyboards for the main use cases of the system.
-Do not include trivial use cases.
+Can be found below the sitemap on the [InVision page](https://projects.invisionapp.com/freehand/document/S4YgX8OXH)
 
 ### 4. Interfaces
 Screenshots, structured in subsections, including a reference, a description and a URL to the working version.
 
-### UI01: Home
-### UI02: About
+### UI01: Home page
+
+Main website page where you can start discovering auctions.
+
+| Desktop | Mobile |
+| :-----: | :----: |
+| ![image](uploads/0002022aca2bdd49375b99794a549ecb/image.png) | |
+
+### UI02: Profile page
+
+A registered user's page. Contains their purchase history, currently active postings and also the privileges they possess. It is also where users can edit their current information.
+
+| Desktop | Mobile |
+| :-----: | :----: |
+| | |
+
+### UI03: Search page
+
+A page where users can apply filters and search for a specific auction, be it horsepower or category.
+
+| Desktop | Mobile |
+| :-----: | :----: |
+| ![image](uploads/ca8a7d0aac42c0a786dae92c9ae891b4/image.png) | |
+
+### UI04: Auction page
+
+A specific auction's page. Contains all the information of the car, as well as the bid information and a comment section.
+
+| Desktop | Mobile |
+| :-----: | :----: |
+| ![image](uploads/50bdeaf78f3824c0669956d734cdb5b9/image.png) | |
+
+### UI05: New auction page
+
+The page where a user can create a new auction by introducing all the needed details.
+
+| Desktop | Mobile |
+| :-----: | :----: |
+| ![image](uploads/009adca597f7abb738f713f3d5210689/image.png) | |
+
+### UI06: Moderator page
+
+The page where moderators can consult all the auctions they have privileges over. It is also the page where admins can manage user's roles in the site.
+
+| Desktop | Mobile |
+| :-----: | :----: |
+| | |
+
+### UI07: Login (overlay)
+
+The page where you can authenticate yourself into the system.
+
+| Desktop | Mobile |
+| :-----: | :----: |
+| ![image](uploads/627c60092e3a65ed550b8f265363fe15/image.png) | |
+
+### UI08: Signup page
+
+The page where you can register yourself as a new user.
+
+| Desktop | Mobile |
+| :-----: | :----: |
+| ![image](uploads/44b3af10ca64a2113a79913b7a4696d0/image.png) | |
+
+### UI09: About page
+
+The page where you can find a bit more about the website corporation, as well as contact information.
+
+| Desktop | Mobile |
+| :-----: | :----: |
+| ![image](uploads/fbeb0a954efaa0f5eb1e3d9a3f7ec7b6/image.png) | |
+
+### UI10: Terms of Service page
+
+The page where all terms of use are listed, for all types of users.
+
+| Desktop | Mobile |
+| :-----: | :----: |
+| ![image](uploads/5d5fc949eaf85ccd69c558c4d02bbbf9/image.png) | |
+
+### UI11: Banned User Notice Page
+
+The page users are met with when they have been banned from the site.
+
+| Desktop | Mobile |
+| :-----: | :----: |
+| | |
+
+### UI12: Error page
+
+The page shown when something is not found.
+
+| Desktop | Mobile |
+| :-----: | :----: |
+| | |
 
 ### 4. Hand-made materials
 Include digitization of the hand-made materials, particularly the wireflows.
