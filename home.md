@@ -210,8 +210,8 @@ Actors are represented in Figure 1 and described in Table 1.
 
 In this figure some characteristics common to all pages are highlighted:
 
-Using Bootstrap's responsive elements we built the interfaces in a bottom up manner that suits various screen sizes, from 19" desktops to 4" smartphones.
-We used a red and dark grey color scheme throughout the whole website, to emphasize clickable elements.
+- Using Bootstrap's responsive elements we built the interfaces in a bottom up manner that suits various screen sizes, from 19" desktops to 4" smartphones.
+- We used a red and dark grey color scheme throughout the whole website, to emphasize clickable elements.
 - The common links to the various pages maintain their position to make the user experience consistent, e.g. the navbar links and logo.
 
 ### 2. Sitemap
@@ -231,7 +231,7 @@ Main website page where you can start discovering auctions.
 
 | Desktop | Mobile |
 | :-----: | :----: |
-| ![image](uploads/0002022aca2bdd49375b99794a549ecb/image.png) | |
+| ![image](uploads/0002022aca2bdd49375b99794a549ecb/image.png) | ![image](uploads/9ade75c7b9f8b80e9513bcaa9de6221a/image.png) |
 
 ### UI02: Profile page
 
@@ -239,7 +239,7 @@ A registered user's page. Contains their purchase history, currently active post
 
 | Desktop | Mobile |
 | :-----: | :----: |
-| ![image](uploads/24baf5f0cafd2336262efae5ebe911ef/image.png) | |
+| ![image](uploads/24baf5f0cafd2336262efae5ebe911ef/image.png) | ![image](uploads/3e3b35498f0669d39558674798f17956/image.png) |
 
 ### UI03: Search page
 
@@ -247,7 +247,7 @@ A page where users can apply filters and search for a specific auction, be it ho
 
 | Desktop | Mobile |
 | :-----: | :----: |
-| ![image](uploads/ca8a7d0aac42c0a786dae92c9ae891b4/image.png) | |
+| ![image](uploads/ca8a7d0aac42c0a786dae92c9ae891b4/image.png) | ![image](uploads/6a738b83c46764592f921fcd6fe0306c/image.png) |
 
 ### UI04: Auction page
 
@@ -255,7 +255,7 @@ A specific auction's page. Contains all the information of the car, as well as t
 
 | Desktop | Mobile |
 | :-----: | :----: |
-| ![image](uploads/50bdeaf78f3824c0669956d734cdb5b9/image.png) | |
+| ![image](uploads/50bdeaf78f3824c0669956d734cdb5b9/image.png) | ![image](uploads/debfa5f97bb3df20d377183df4872fc4/image.png) |
 
 ### UI05: New auction page
 
@@ -263,7 +263,7 @@ The page where a user can create a new auction by introducing all the needed det
 
 | Desktop | Mobile |
 | :-----: | :----: |
-| ![image](uploads/009adca597f7abb738f713f3d5210689/image.png) | |
+| ![image](uploads/009adca597f7abb738f713f3d5210689/image.png) | ![image](uploads/a6a0b26a154e8563ed7fc114c7e144a1/image.png) |
 
 ### UI06: Moderator page
 
@@ -271,7 +271,7 @@ The page where moderators can consult all the auctions they have privileges over
 
 | Desktop | Mobile |
 | :-----: | :----: |
-| | |
+| ![image](uploads/2bb9efbaa2e634e3c2106812b828403d/image.png) | ![image](uploads/0c00e148aa1ab308b20a4bc107dbaaa9/image.png) |
 
 ### UI07: Login (overlay)
 
@@ -279,7 +279,7 @@ The page where you can authenticate yourself into the system.
 
 | Desktop | Mobile |
 | :-----: | :----: |
-| ![image](uploads/627c60092e3a65ed550b8f265363fe15/image.png) | |
+| ![image](uploads/627c60092e3a65ed550b8f265363fe15/image.png) | ![image](uploads/f4b18a28aaf44f3d18e2b547c878ffe7/image.png) |
 
 ### UI08: Signup page
 
@@ -287,7 +287,7 @@ The page where you can register yourself as a new user.
 
 | Desktop | Mobile |
 | :-----: | :----: |
-| ![image](uploads/44b3af10ca64a2113a79913b7a4696d0/image.png) | |
+| ![image](uploads/44b3af10ca64a2113a79913b7a4696d0/image.png) | ![image](uploads/40501c80ecfe3064f07f8b376aa6fc6b/image.png) |
 
 ### UI09: About page
 
@@ -295,7 +295,7 @@ The page where you can find a bit more about the website corporation, as well as
 
 | Desktop | Mobile |
 | :-----: | :----: |
-| ![image](uploads/fbeb0a954efaa0f5eb1e3d9a3f7ec7b6/image.png) | |
+| ![image](uploads/fbeb0a954efaa0f5eb1e3d9a3f7ec7b6/image.png) | ![image](uploads/95229074d0833a131bccad4b32f1c839/image.png) |
 
 ### UI10: Terms of Service page
 
@@ -303,7 +303,7 @@ The page where all terms of use are listed, for all types of users.
 
 | Desktop | Mobile |
 | :-----: | :----: |
-| ![image](uploads/5d5fc949eaf85ccd69c558c4d02bbbf9/image.png) | |
+| ![image](uploads/5d5fc949eaf85ccd69c558c4d02bbbf9/image.png) | ![image](uploads/ff71591ce8b1f2720203d3a01fbe8970/image.png) |
 
 ### UI11: Banned User Notice Page
 
@@ -311,7 +311,7 @@ The page users are met with when they have been banned from the site.
 
 | Desktop | Mobile |
 | :-----: | :----: |
-| ![image](uploads/dc2d423258d3574c704acc252b4d4f46/image.png) | |
+| ![image](uploads/dc2d423258d3574c704acc252b4d4f46/image.png) | ![image](uploads/9bf3dd5e2d0ea5a8f56fa24d22061f4a/image.png) |
 
 ### UI12: Error page
 
@@ -319,7 +319,7 @@ The page shown when something is not found.
 
 | Desktop | Mobile |
 | :-----: | :----: |
-| ![image](uploads/437a5c3e70c5832c7520087c05e6375a/image.png) | |
+| ![image](uploads/35189a09666825b83d6597cfc23d57df/image.png) | ![image](uploads/c9103a7371600a4615bb9564cd7cbdf2/image.png) |
 
 ### 4. Hand-made materials
 Include digitization of the hand-made materials, particularly the wireflows.
