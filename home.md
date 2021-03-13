@@ -239,7 +239,7 @@ A registered user's page. Contains their purchase history, currently active post
 
 | Desktop | Mobile |
 | :-----: | :----: |
-| | |
+| ![image](uploads/931c427915a5e38a7eb079bb0445fa11/image.png) | |
 
 ### UI03: Search page
 
