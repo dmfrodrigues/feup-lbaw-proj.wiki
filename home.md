@@ -319,7 +319,7 @@ The page shown when something is not found.
 
 | Desktop | Mobile |
 | :-----: | :----: |
-| | |
+| ![image](uploads/437a5c3e70c5832c7520087c05e6375a/image.png) | |
 
 ### 4. Hand-made materials
 Include digitization of the hand-made materials, particularly the wireflows.
