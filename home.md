@@ -311,7 +311,7 @@ The page users are met with when they have been banned from the site.
 
 | Desktop | Mobile |
 | :-----: | :----: |
-| | |
+| ![image](uploads/dc2d423258d3574c704acc252b4d4f46/image.png) | |
 
 ### UI12: Error page
 
