@@ -215,12 +215,14 @@ In this figure some characteristics common to all pages are highlighted:
 - The common links to the various pages maintain their position to make the user experience consistent, e.g. the navbar links and logo.
 
 ### 2. Sitemap
-Sitemap presenting the overall structure of the web application.
-Can be found at the top of the [InVision page](https://projects.invisionapp.com/freehand/document/S4YgX8OXH)
 
-### 3. Storyboards
-Storyboards for the main use cases of the system.
-Can be found below the sitemap on the [InVision page](https://projects.invisionapp.com/freehand/document/S4YgX8OXH)
+![image](uploads/617d095cea308d848c698c849f5dcefd/image.png)
+**Figure 2.** [InVision Sitemap](https://projects.invisionapp.com/freehand/document/S4YgX8OXH)
+
+### 3. Wireflows
+
+![image](uploads/83a42526ba846cc6093aadc6c4e445b0/image.png)
+**Figure 3.** [InVision Wireflows](https://projects.invisionapp.com/freehand/document/S4YgX8OXH)
 
 ### 4. Interfaces
 Screenshots, structured in subsections, including a reference, a description and a URL to the working version.
@@ -233,6 +235,8 @@ Main website page where you can start discovering auctions.
 | :-----: | :----: |
 | ![image](uploads/0002022aca2bdd49375b99794a549ecb/image.png) | ![image](uploads/9ade75c7b9f8b80e9513bcaa9de6221a/image.png) |
 
+**Figure 4.** [Home page](http://lbaw2174-piu.lbaw-prod.fe.up.pt/pages/homepage.php)
+
 ### UI02: Profile page
 
 A registered user's page. Contains their purchase history, currently active postings and also the privileges they possess. It is also where users can edit their current information.
@@ -240,6 +244,8 @@ A registered user's page. Contains their purchase history, currently active post
 | Desktop | Mobile |
 | :-----: | :----: |
 | ![image](uploads/24baf5f0cafd2336262efae5ebe911ef/image.png) | ![image](uploads/3e3b35498f0669d39558674798f17956/image.png) |
+
+**Figure 5.** [Profile page](http://lbaw2174-piu.lbaw-prod.fe.up.pt/pages/profile.php)
 
 ### UI03: Search page
 
@@ -249,6 +255,8 @@ A page where users can apply filters and search for a specific auction, be it ho
 | :-----: | :----: |
 | ![image](uploads/ca8a7d0aac42c0a786dae92c9ae891b4/image.png) | ![image](uploads/6a738b83c46764592f921fcd6fe0306c/image.png) |
 
+**Figure 6.** [Search page](http://lbaw2174-piu.lbaw-prod.fe.up.pt/pages/search.php)
+
 ### UI04: Auction page
 
 A specific auction's page. Contains all the information of the car, as well as the bid information and a comment section.
@@ -256,6 +264,8 @@ A specific auction's page. Contains all the information of the car, as well as t
 | Desktop | Mobile |
 | :-----: | :----: |
 | ![image](uploads/50bdeaf78f3824c0669956d734cdb5b9/image.png) | ![image](uploads/debfa5f97bb3df20d377183df4872fc4/image.png) |
+
+**Figure 7.** [Auction page](http://lbaw2174-piu.lbaw-prod.fe.up.pt/pages/auction.php)
 
 ### UI05: New auction page
 
@@ -265,6 +275,8 @@ The page where a user can create a new auction by introducing all the needed det
 | :-----: | :----: |
 | ![image](uploads/009adca597f7abb738f713f3d5210689/image.png) | ![image](uploads/a6a0b26a154e8563ed7fc114c7e144a1/image.png) |
 
+**Figure 8.** [New auction page](http://lbaw2174-piu.lbaw-prod.fe.up.pt/pages/create_auction.php)
+
 ### UI06: Moderator page
 
 The page where moderators can consult all the auctions they have privileges over. It is also the page where admins can manage user's roles in the site.
@@ -272,6 +284,8 @@ The page where moderators can consult all the auctions they have privileges over
 | Desktop | Mobile |
 | :-----: | :----: |
 | ![image](uploads/2bb9efbaa2e634e3c2106812b828403d/image.png) | ![image](uploads/0c00e148aa1ab308b20a4bc107dbaaa9/image.png) |
+
+**Figure 9.** [Moderator page](http://lbaw2174-piu.lbaw-prod.fe.up.pt/pages/mod.php)
 
 ### UI07: Login (overlay)
 
@@ -281,6 +295,8 @@ The page where you can authenticate yourself into the system.
 | :-----: | :----: |
 | ![image](uploads/627c60092e3a65ed550b8f265363fe15/image.png) | ![image](uploads/f4b18a28aaf44f3d18e2b547c878ffe7/image.png) |
 
+**Figure 10.** [Login (overlay shows when pressing the text)](http://lbaw2174-piu.lbaw-prod.fe.up.pt/pages/homepage.php)
+
 ### UI08: Signup page
 
 The page where you can register yourself as a new user.
@@ -288,6 +304,8 @@ The page where you can register yourself as a new user.
 | Desktop | Mobile |
 | :-----: | :----: |
 | ![image](uploads/44b3af10ca64a2113a79913b7a4696d0/image.png) | ![image](uploads/40501c80ecfe3064f07f8b376aa6fc6b/image.png) |
+
+**Figure 11.** [Signup page](http://lbaw2174-piu.lbaw-prod.fe.up.pt/pages/sign-up.php)
 
 ### UI09: About page
 
@@ -297,6 +315,8 @@ The page where you can find a bit more about the website corporation, as well as
 | :-----: | :----: |
 | ![image](uploads/fbeb0a954efaa0f5eb1e3d9a3f7ec7b6/image.png) | ![image](uploads/95229074d0833a131bccad4b32f1c839/image.png) |
 
+**Figure 12.** [About page](http://lbaw2174-piu.lbaw-prod.fe.up.pt/pages/about.php)
+
 ### UI10: Terms of Service page
 
 The page where all terms of use are listed, for all types of users.
@@ -305,13 +325,17 @@ The page where all terms of use are listed, for all types of users.
 | :-----: | :----: |
 | ![image](uploads/5d5fc949eaf85ccd69c558c4d02bbbf9/image.png) | ![image](uploads/ff71591ce8b1f2720203d3a01fbe8970/image.png) |
 
-### UI11: Banned User Notice Page
+**Figure 13.** [Terms of Service page](http://lbaw2174-piu.lbaw-prod.fe.up.pt/pages/tos.php)
+
+### UI11: Banned User Notice page
 
 The page users are met with when they have been banned from the site.
 
 | Desktop | Mobile |
 | :-----: | :----: |
 | ![image](uploads/dc2d423258d3574c704acc252b4d4f46/image.png) | ![image](uploads/9bf3dd5e2d0ea5a8f56fa24d22061f4a/image.png) |
+
+**Figure 14.** [Banend User Notice page](http://lbaw2174-piu.lbaw-prod.fe.up.pt/pages/banned.php)
 
 ### UI12: Error page
 
@@ -321,8 +345,7 @@ The page shown when something is not found.
 | :-----: | :----: |
 | ![image](uploads/35189a09666825b83d6597cfc23d57df/image.png) | ![image](uploads/c9103a7371600a4615bb9564cd7cbdf2/image.png) |
 
-### 4. Hand-made materials
-Include digitization of the hand-made materials, particularly the wireflows.
+**Figure 15.** [Error page](http://lbaw2174-piu.lbaw-prod.fe.up.pt/pages/404.php)
 
 ## Revision history
 Changes made to the first submission:
