@@ -1,6 +1,4 @@
-# er
 # ER: Requirements Specification Component
-Project vision
 
 ## A1: Tokyo Drift Auction House
 In this project, we will develop an information system with a web interface to support an online car auction house.
@@ -196,7 +194,17 @@ Actors are represented in Figure 1 and described in Table 1.
 **Table 13.** Restrictions
 
 ## A3: User Interface Prototype
-**Tokyo Drift Auction House** is an online caur auction web application based on HTML5, JavaScript and CSS. The user interface was implemented using the [Bootstrap](https://getbootstrap.com/) framework.
+This user interface prototype has the following goals:
+1. Help to identify and describe the user requirements, and raise new ones;
+2. Preview and empirically test the user interface of the product to be developed;
+3. Enable quick and multiple iterations on the design of the user interface.
+
+This artefact includes three elements:
+1. Overview of the interface elements and features common to all pages;
+2. Overview of the information architecture from the viewpoint of the users (sitemap);
+3. Identification and description of the interactions with the system. 
+
+The user interface was implemented using the [Bootstrap](https://getbootstrap.com/) framework.
 
 ### 1. Interface and common features
 
@@ -350,14 +358,13 @@ The page shown when something is not found.
 ## Revision history
 Changes made to the first submission:
 
-1. Item 1
-2. ...
+1. ...
 
-GROUP2174, DD/MM/2021
+GROUP2174, 18/03/2021
 
 Diogo Miguel Ferreira Rodrigues, up201806429@fe.up.pt
 
-João António Cardoso Vieira e Basto de Sousa, up201806613@fe.up.pt
+João António Cardoso Vieira e Basto de Sousa, up201806613@fe.up.pt (Editor)
 
 Leonor Martins de Sousa, up201705377@fe.up.pt
 
