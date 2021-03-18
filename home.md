@@ -291,7 +291,7 @@ The page where moderators can consult all the auctions they have privileges over
 
 | Desktop | Mobile |
 | :-----: | :----: |
-| ![image](uploads/2bb9efbaa2e634e3c2106812b828403d/image.png) | ![image](uploads/0c00e148aa1ab308b20a4bc107dbaaa9/image.png) |
+| ![image](uploads/c444344a42c7ffd8f3fc3e9e22c723b5/image.png) | ![image](uploads/83cce3440d5f6f653358d83b73ec3f41/image.png) |
 
 **Figure 9.** [Moderator page](http://lbaw2174-piu.lbaw-prod.fe.up.pt/pages/mod.php)
 
