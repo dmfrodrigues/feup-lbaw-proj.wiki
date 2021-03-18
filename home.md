@@ -241,7 +241,7 @@ Main website page where you can start discovering auctions.
 
 | Desktop | Mobile |
 | :-----: | :----: |
-| ![image](uploads/0002022aca2bdd49375b99794a549ecb/image.png) | ![image](uploads/9ade75c7b9f8b80e9513bcaa9de6221a/image.png) |
+| ![image](uploads/84c27b9d1b6dfe4c80659140cb95a627/image.png) | ![image](uploads/9ade75c7b9f8b80e9513bcaa9de6221a/image.png) |
 
 **Figure 4.** [Home page](http://lbaw2174-piu.lbaw-prod.fe.up.pt/pages/homepage.php)
 
@@ -251,7 +251,7 @@ A registered user's page. Contains their purchase and sale history, currently ac
 
 | Desktop | Mobile |
 | :-----: | :----: |
-| ![image](uploads/24baf5f0cafd2336262efae5ebe911ef/image.png) | ![image](uploads/3e3b35498f0669d39558674798f17956/image.png) |
+| ![image](uploads/f300419f84f9e03339a482e26472f6a8/image.png) | ![image](uploads/180e30877c59f7d9ac6e9bc71a016da0/image.png) |
 
 **Figure 5.** [Profile page](http://lbaw2174-piu.lbaw-prod.fe.up.pt/pages/profile.php)
 
@@ -261,17 +261,17 @@ A page where users can apply filters and search for a specific auction, be it ho
 
 | Desktop | Mobile |
 | :-----: | :----: |
-| ![image](uploads/ca8a7d0aac42c0a786dae92c9ae891b4/image.png) | ![image](uploads/6a738b83c46764592f921fcd6fe0306c/image.png) |
+| ![image](uploads/6e65e6f18df455083ff4c7f48e196bf5/image.png) | ![image](uploads/6ae2f8de2e22fdda5072d9a7eb98f403/image.png) |
 
 **Figure 6.** [Search page](http://lbaw2174-piu.lbaw-prod.fe.up.pt/pages/search.php)
 
 ### UI04: Auction page
 
-A specific auction page. Contains all the information of the car, as well as the bid information and a comment section.
+A specific auction page. Contains all the information about the car, as well as the bid information and a comment section.
 
 | Desktop | Mobile |
 | :-----: | :----: |
-| ![image](uploads/50bdeaf78f3824c0669956d734cdb5b9/image.png) | ![image](uploads/debfa5f97bb3df20d377183df4872fc4/image.png) |
+| ![image](uploads/7d0ffe30fee65f143a5068eeee62d955/image.png) | ![image](uploads/3d7ccc630adc422485a70da86906a75a/image.png) |
 
 **Figure 7.** [Auction page](http://lbaw2174-piu.lbaw-prod.fe.up.pt/pages/auction.php)
 
@@ -281,13 +281,13 @@ The page where a user can create a new auction by introducing all the needed det
 
 | Desktop | Mobile |
 | :-----: | :----: |
-| ![image](uploads/009adca597f7abb738f713f3d5210689/image.png) | ![image](uploads/a6a0b26a154e8563ed7fc114c7e144a1/image.png) |
+| ![image](uploads/db45be626002dbd865296af5334578c0/image.png) | ![image](uploads/fffee64189a7cec75fa04cd493b8c27f/image.png) |
 
 **Figure 8.** [New auction page](http://lbaw2174-piu.lbaw-prod.fe.up.pt/pages/create_auction.php)
 
 ### UI06: Moderator page
 
-The page where moderators can consult all the auctions they have privileges over. It is also the page where admins can manage user's roles in the site.
+The page where moderators can consult all the auctions they have privileges over. It is also the page where admins can manage user's roles on the site.
 
 | Desktop | Mobile |
 | :-----: | :----: |
@@ -301,7 +301,7 @@ The page where you can authenticate yourself into the system.
 
 | Desktop | Mobile |
 | :-----: | :----: |
-| ![image](uploads/627c60092e3a65ed550b8f265363fe15/image.png) | ![image](uploads/f4b18a28aaf44f3d18e2b547c878ffe7/image.png) |
+| ![image](uploads/b5a09aefb7e97cc850a50203a0e40946/image.png) | ![image](uploads/75551d502c2337c259c6a36d83df5ca3/image.png) |
 
 **Figure 10.** [Login (overlay shows when pressing the text)](http://lbaw2174-piu.lbaw-prod.fe.up.pt/pages/homepage.php)
 
@@ -311,7 +311,7 @@ The page where you can register yourself as a new user.
 
 | Desktop | Mobile |
 | :-----: | :----: |
-| ![image](uploads/44b3af10ca64a2113a79913b7a4696d0/image.png) | ![image](uploads/40501c80ecfe3064f07f8b376aa6fc6b/image.png) |
+| ![image](uploads/123ba0f2e4146a4ee502164d06f777d3/image.png) | ![image](uploads/1b238787552c01ef552d8c0743a64be9/image.png) |
 
 **Figure 11.** [Signup page](http://lbaw2174-piu.lbaw-prod.fe.up.pt/pages/sign-up.php)
 
@@ -321,7 +321,7 @@ The page where you can find a bit more about the website corporation, as well as
 
 | Desktop | Mobile |
 | :-----: | :----: |
-| ![image](uploads/fbeb0a954efaa0f5eb1e3d9a3f7ec7b6/image.png) | ![image](uploads/95229074d0833a131bccad4b32f1c839/image.png) |
+| ![image](uploads/c57ab10934cf40ac2a34ae19a9c388f5/image.png) | ![image](uploads/a7a07b7864167df29b69afbb273fd38a/image.png) |
 
 **Figure 12.** [About page](http://lbaw2174-piu.lbaw-prod.fe.up.pt/pages/about.php)
 
@@ -331,7 +331,7 @@ The page where all terms of use are listed, for all types of users.
 
 | Desktop | Mobile |
 | :-----: | :----: |
-| ![image](uploads/5d5fc949eaf85ccd69c558c4d02bbbf9/image.png) | ![image](uploads/ff71591ce8b1f2720203d3a01fbe8970/image.png) |
+| ![image](uploads/53be9a7bd5eef31bbf7fd43d2135be63/image.png) | ![image](uploads/a7c591e270353ee2473d942a38d66697/image.png) |
 
 **Figure 13.** [Terms of Service page](http://lbaw2174-piu.lbaw-prod.fe.up.pt/pages/tos.php)
 
@@ -343,11 +343,11 @@ The page users are met with when they have been banned from the site.
 | :-----: | :----: |
 | ![image](uploads/dc2d423258d3574c704acc252b4d4f46/image.png) | ![image](uploads/9bf3dd5e2d0ea5a8f56fa24d22061f4a/image.png) |
 
-**Figure 14.** [Banend User Notice page](http://lbaw2174-piu.lbaw-prod.fe.up.pt/pages/banned.php)
+**Figure 14.** [Banned User Notice page](http://lbaw2174-piu.lbaw-prod.fe.up.pt/pages/banned.php)
 
 ### UI12: Error page
 
-The page shown when something is not found.
+The page showed when something is not found.
 
 | Desktop | Mobile |
 | :-----: | :----: |
