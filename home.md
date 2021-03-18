@@ -9,20 +9,20 @@ In general terms, in this auction house, it will be possible to create, sign in 
 
 Authenticated users can administer their accounts and mark their favorite auctions as well as interact with each other via the comment section of auctions.
 
-The auctions displayed to the users can be filtered based on a number of search options: brand, year, category (e.g., antique, budget, sports), horsepower, starting/current bid, starting date, location and condition (Mint, Clean, Average, Rough).
+The auctions displayed to the users can be filtered based on several search options such as brand, year, category (e.g., antique, budget, sports), horsepower, and condition (Mint, Clean, Average, Rough), among others.
 
-The auction system automatically manages the biddings deadlines, optionally preventing last second bids by setting a timer between bids of the same user, and determining the winning bid when the auction has ended. Alternatively, the auction can be stopped manually by any of the administrators/moderators, who can also ban users and delete content if needed.
+The auction system automatically manages the biddings deadlines, optionally preventing last-second bids by setting a timer between bids of the same user, and determining the winning bid when the auction has ended. Alternatively, the auction can be stopped manually by any of the administrators/moderators, who can also ban users and delete content if needed.
 
-There are 4 main profiles, with different permission levels: visitor, authenticated, moderator and administrator.
+There are 4 main profiles, with different permission levels: visitor, authenticated, moderator, and administrator.
 - A visitor (non authenticated user) is only allowed access to public information, such as public auctions.
-- An authenticated user comprises the 2 sides of an auction: buyer and seller. In general, this rank accumulates the visitor permissions with the possibility to see user profiles, create auctions (seller sub-rank) and to participate in public auctions, as well as private auctions to which the user has been invited to (buyer sub-rank).
+- An authenticated user comprises the 2 sides of an auction: buyer and seller. In general, this rank accumulates the visitor permissions with the possibility to see user profiles, create auctions (seller sub-rank), and participate in public auctions, as well as private auctions to which the user has been invited (buyer sub-rank).
 - A moderator can delete comments and ban users to keep interactions within the Terms of Service.
 - An administrator combines the previous roles’ permissions with the ability to access, modify and delete all information stored by the information system.
 
 
-# A2 **Actors and User stories**
+# A2: Actors and User stories
 
-This artifact contains the specification of the actors and their users stories, serving as agile documentation of project requirements.
+This artifact contains the specification of the actors and their user stories, serving as agile documentation of project requirements.
 
 
 ## Actors
@@ -36,15 +36,15 @@ Actors are represented in Figure 1 and described in Table 1.
 | Identifier | Description | Examples |
 | -------- | -------- | -------- |
 | Person | Generic “person” that has access to public information. | n/a |
-| Visitor | Non authenticated “person” that can register and/or sign-in. | n/a |
-| User | An authenticated user that has an account that they can administer; has personal data, namely username, name, email, profile picture (optional), cellphone (optional) and address (optional). | dmfr |
-| Buyer | Authenticated user that can participate in auctions as a buyer (i.e., can bid, comment and chat). | dmfr |
+| Visitor | Non authenticated “person” that can register and/or sign in. | n/a |
+| User | An authenticated user that has an account that they can administer; has personal data, namely username, name, email, profile picture (optional), and address (optional). | dmfr |
+| Buyer | Authenticated user that can participate in auctions as a buyer (i.e., can bid, comment, and chat). | dmfr |
 | Seller | Authenticated user that can create an auction (pays fee). | ClassicDrifters |
 | Owner | Seller that is an owner of an item being auctioned and that can configure or cancel an auction they created. | ClassicDrifters |
 | AuctionMod | Authenticated user that is responsible for some of the system contents. Can moderate a public or private auction they were assigned to. | mrJones |
 | GlobalMod | Authenticated user that is responsible for part of the system contents. Can moderate all public and private auctions. | mrJames |
-| Admin | Authenticated user that is responsible for managing users, auctions, comments and website contents. | admin |
-| AuthAPI | External Authentication API that can be used for sign-up, sign-in and logout. | Google |
+| Admin | Authenticated user that is responsible for managing users, auctions, comments, and website contents. | admin |
+| AuthAPI | External Authentication API that can be used for sign-up, sign-in, and logout. | Google |
 | MapsAPI | External API for map visualization. | Google |
 
 **Table 1.** Actors’ description
@@ -57,11 +57,11 @@ Actors are represented in Figure 1 and described in Table 1.
 | ID   | Name     | Priority | Description |
 |------|----------|----------|-------------|
 | US01 | See Home | high     | As a *Person*, I want to access the Home page, so that I can see a brief presentation of the website. |
-| US02 | See About | high | As a *Person*, I want to access the About page, so that I can see a longer presentation of the website. |
+| US02 | See About | high | As a *Person*, I want to access the About page so that I can see a longer presentation of the website. |
 | US03 | See Contacts | high | As a *Person*, I want to access the Contacts page, so that I can ask a question about the website or report a technical issue. |
-| US04 | See ToS | high | As a *Person*, I want to access the Terms of Service (ToS), so that I am fully aware of the rules I must obey to use this website. |
-| US05 | Public auction info | high | As a *Person*, I want to see the public information of an auction so that I can see if it interests me, and sign-in/sign-up to participate. |
-| US06 | Search | high | As a *Person*, I want to search the website using a particular feature/set of features, so that I can find what I want to buy. |
+| US04 | See ToS | high | As a *Person*, I want to access the Terms of Service (ToS) so that I am fully aware of the rules I must obey to use this website. |
+| US05 | Public auction info | high | As a *Person*, I want to see the public information of an auction so that I can see if it interests me, and sign in/sign-up to participate. |
+| US06 | Search | high | As a *Person*, I want to search the website using a particular feature/set of features so that I can find what I want to buy. |
 | US07 | See public profiles | low | As a *Person*, I want to see a public profile so that I can check who’s on the platform. |
 | US08 | Search by location | low | As a *Person*, I want to see the cars that match a search query on the map around me, so that I can see which auctions are closer to me. |
 
@@ -84,12 +84,12 @@ Actors are represented in Figure 1 and described in Table 1.
 | -------- | -------- | -------- | -------- |
 | US21 | Profile | high | As a *User*, I want to view and edit my profile, so that I can keep it updated. |
 | US22 | Others' profiles | high | As a *User*, I want to see the available data on another user so that I can better profile other people during auctions.
-| US23 | Comment | high | As a *User*, I want to comment on a given auction, so that I can better engage with the seller/buyers on a long time frame.
+| US23 | Comment | high | As a *User*, I want to comment on a given auction, so that I can better engage with the seller/buyers in a long time frame.
 | US24 | Logout | high | As a *User*, I want to logout, so that I can leave the system in a safe way.
 | US25 | Favorite | high | As a *User*, I want to add auctions to my favorites list, so that I can easily find them.
 | US26 | Become seller | medium | As a *User*, I want to become a seller, by paying a monthly fee, so that I can create new auctions.
 | US27 | Privacy of Profile | low | As a *User*, I want to make my profile private or public, so that I can control who sees my information.
-| US28 | Chat | low | As a *User*, I want to chat in real time with other people at an auction so that I can better engage with the seller/buyers.
+| US28 | Chat | low | As a *User*, I want to chat in real-time with other people at an auction so that I can better engage with the seller/buyers.
 
 **Table 4.** User’s user stories
 
@@ -124,7 +124,7 @@ Actors are represented in Figure 1 and described in Table 1.
 |------|------|----------|-------------|
 | US61 | Delete comment | high | As an *AuctionMod*, I want to delete a comment from an auction I moderate, so that auctions are free of comments going against ToS. |
 | US62 | Ban user from auction | high | As an *AuctionMod*, I want to ban a user from joining an auction I moderate, so that I can keep an auction free of trolls on chat or comments. |
-| US63 | Deactivate auction | medium | As an *AuctionMod*, I want to deactivate an ongoing auction, so that I can stop the sale from happening, in the event of seller mistake, item damage or any other reasonable cause. |
+| US63 | Deactivate auction | medium | As an *AuctionMod*, I want to deactivate an ongoing auction, so that I can stop the sale from happening, in the event of seller mistake, item damage, or any other reasonable cause. |
 
 **Table 8.** Auction moderator’s user stories
 
@@ -132,7 +132,7 @@ Actors are represented in Figure 1 and described in Table 1.
 
 | ID | Name | Priority | Description |
 | -- | ---- | -------- | ----------- |
-| US71 | Delete any comment | high | As a *GlobalMod*, I want to delete any comment, so that auctions are free of comments going against ToS. |
+| US71 | Delete any comment | high | As a *GlobalMod*, I want to delete any comment so that auctions are free of comments going against ToS. |
 | US72 | Ban user from any auction | high | As a *GlobalMod*, I want to ban any user from joining an auction, so that I can keep an auction free of trolls on chat or comments. |
 | US73 | Ban user from website | high | As a *GlobalMod*, I want to ban a user from using the website for a certain amount of time (possibly a long time), so that I can keep the website free of habitual trolls.|
 
@@ -144,7 +144,7 @@ Actors are represented in Figure 1 and described in Table 1.
 |----|------|----------|-------------|
 |US81| Create Account | high | As an *Admin*, I want to create a user account for someone else.|
 |US82| Delete Account | high | As an *Admin*, I want to delete a user account.|
-|US83| Change Account Type | high | As an *Admin*, I want to change any account’s type.|
+|US83| Change Account Type | high | As an *Admin*, I want to change any account type.|
 |US84| Change Pages | medium | As an *Admin*, I want to change the website’s contents so I can keep them updated.|
 |US85| Accept Seller | low | As an *Admin*, I want to accept a user’s request to become a seller.|
 
@@ -156,12 +156,12 @@ Actors are represented in Figure 1 and described in Table 1.
 
 | ID | Name | Description |
 | -- | ---- | ----------- |
-| BR01 | No Spam | Anti-spam techniques should be employed to avoid auction spam, comment spam or chat spam.|
-| BR02| Owner is Mod | An auction owner is automatically suggested as a moderator for that auction, except if he/she explicitly opts-out.|
+| BR01 | No Spam | Anti-spam techniques should be employed to avoid auction spam, comment spam, or chat spam.|
+| BR02| Owner is Mod | An auction owner is automatically suggested as a moderator for that auction, except if he/she explicitly opts out.|
 | BR03| Ownership | Owner cannot bid in own auctions.|
 | BR04| Owner Deletion| When an Owner account is deleted, all its auctions are deleted, including ongoing auctions, that are immediately stopped.|
-|BR05| User Deletion | When a User is deleted, his profile data is deleted, but its comments are maintained.|
-| BR06| Auction Creation Date | An auction opening date must be after it’s creation date.|
+|BR05| User Deletion | When a User is deleted, his/her profile data is deleted, but the comments are maintained.|
+| BR06| Auction Creation Date | An auction opening date must be after its creation date.|
 | BR07| Auction Closing Date | An auction closing date must be at least 1 hour after the auction’s opening date.|
 | BR08| Delete Auction| An auction can only be deleted by its owner or an admin if it still hasn’t started or if no bids have been made yet.|
 
@@ -172,7 +172,7 @@ Actors are represented in Figure 1 and described in Table 1.
 
 | ID | Name | Description |
 | -- | ---- | ----------- |
-| TR01| Security| The system shall protect information from unauthorised access through the use of an authentication and verification system.|
+| TR01| Security| The system shall protect information from unauthorized access through the use of an authentication and verification system.|
 | TR02 | Robustness | The system must be prepared to handle and continue operating when runtime errors occur.| 
 | TR03 | Ethics | The system must respect the ethical principles in software development (for example, the password must be stored encrypted to ensure that only the owner knows it).|
 | TR04 | Usability | The system should be simple and easy to use.|
@@ -184,9 +184,9 @@ Actors are represented in Figure 1 and described in Table 1.
 
 | ID | Name | Description |
 | -- | ---- | ----------- |
-| C01| Deadline| The system should be ready until the end of June. |
-| C02| Database| At the database level PostgreSQL must be used. |
-| C03| Server  | PHP as a programming language on the server, Laravel as the server framework and NGINX as web server. |
+| C01| Deadline| The system should be ready by the end of June. |
+| C02| Database| At the database level, PostgreSQL must be used. |
+| C03| Server  | PHP as a programming language on the server, Laravel as the server framework, and NGINX as the webserver. |
 | C04| Environment | Docker as a virtualization environment. |
 | C05| Version Control| Git for software versioning. |
 | C06| Client  | HTML, CSS, JavaScript as client languages. |
@@ -195,16 +195,16 @@ Actors are represented in Figure 1 and described in Table 1.
 
 ## A3: User Interface Prototype
 This user interface prototype has the following goals:
-1. Help to identify and describe the user requirements, and raise new ones;
-2. Preview and empirically test the user interface of the product to be developed;
-3. Enable quick and multiple iterations on the design of the user interface.
+1. Identify and describe user requirements, and raise new ones;
+2. Not only preview but also test the user interface of the product to be developed;
+3. Enable quick and continuous design changes of the user interface.
 
-This artefact includes three elements:
-1. Overview of the interface elements and features common to all pages;
+This artifact includes three parts:
+1. Overview of the interface elements and common features to all pages;
 2. Overview of the information architecture from the viewpoint of the users (sitemap);
-3. Identification and description of the interactions with the system. 
+3. Identification/description of the interactions with the system. 
 
-The user interface was implemented using the [Bootstrap](https://getbootstrap.com/) framework.
+The user interface was implemented using the [Bootstrap](https://getbootstrap.com/) framework (together with HTML, Javascript, and CSS).
 
 ### 1. Interface and common features
 
@@ -218,7 +218,7 @@ The user interface was implemented using the [Bootstrap](https://getbootstrap.co
 
 In this figure some characteristics common to all pages are highlighted:
 
-- Using Bootstrap's responsive elements we built the interfaces in a bottom up manner that suits various screen sizes, from 19" desktops to 4" smartphones.
+- Using Bootstrap's responsive elements we built the interfaces in a bottom-up manner that suits various screen sizes, from 19" desktops to 4" smartphones.
 - We used a red and dark grey color scheme throughout the whole website, to emphasize clickable elements.
 - The common links to the various pages maintain their position to make the user experience consistent, e.g. the navbar links and logo.
 
@@ -233,7 +233,7 @@ In this figure some characteristics common to all pages are highlighted:
 **Figure 3.** [InVision Wireflows](https://projects.invisionapp.com/freehand/document/S4YgX8OXH)
 
 ### 4. Interfaces
-Screenshots, structured in subsections, including a reference, a description and a URL to the working version.
+Screenshots, structured in subsections, including a reference, a description, and a URL to the working version.
 
 ### UI01: Home page
 
@@ -247,7 +247,7 @@ Main website page where you can start discovering auctions.
 
 ### UI02: Profile page
 
-A registered user's page. Contains their purchase history, currently active postings and also the privileges they possess. It is also where users can edit their current information.
+A registered user's page. Contains their purchase and sale history, currently active postings, auctions where the user is participating, and also the privileges they possess. It is also where users can edit their current information.
 
 | Desktop | Mobile |
 | :-----: | :----: |
@@ -267,7 +267,7 @@ A page where users can apply filters and search for a specific auction, be it ho
 
 ### UI04: Auction page
 
-A specific auction's page. Contains all the information of the car, as well as the bid information and a comment section.
+A specific auction page. Contains all the information of the car, as well as the bid information and a comment section.
 
 | Desktop | Mobile |
 | :-----: | :----: |
