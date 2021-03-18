@@ -235,6 +235,11 @@ In this figure some characteristics common to all pages are highlighted:
 ### 4. Interfaces
 Screenshots, structured in subsections, including a reference, a description, and a URL to the working version.
 
+| Index |
+| ----- |
+| [UI01: Home page](#ui01-home-page) |
+| [UI02: Profile page](#ui02-profile-page)|
+
 ### UI01: Home page
 
 Main website page where you can start discovering auctions.
