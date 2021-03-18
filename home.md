@@ -261,7 +261,7 @@ A page where users can apply filters and search for a specific auction, be it ho
 
 | Desktop | Mobile |
 | :-----: | :----: |
-| ![image](uploads/6e65e6f18df455083ff4c7f48e196bf5/image.png) | ![image](uploads/6ae2f8de2e22fdda5072d9a7eb98f403/image.png) |
+| ![image](uploads/6e65e6f18df455083ff4c7f48e196bf5/image.png) | ![image](uploads/80550bc93bbb3ce01ade5184d7333a43/image.png) |
 
 **Figure 6.** [Search page](http://lbaw2174-piu.lbaw-prod.fe.up.pt/pages/search.php)
 
