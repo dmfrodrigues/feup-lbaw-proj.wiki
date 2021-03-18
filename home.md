@@ -238,7 +238,17 @@ Screenshots, structured in subsections, including a reference, a description, an
 | Index |
 | ----- |
 | [UI01: Home page](#ui01-home-page) |
-| [UI02: Profile page](#ui02-profile-page)|
+| [UI02: Profile page](#ui02-profile-page) |
+| [UI03: Search page](#ui03-search-page) |
+| [UI04: Auction page](#ui04-auction-page) |
+| [UI05: New auction page](#ui05-new-auction-page) |
+| [UI06: Moderator page](#ui06-moderator-page) |
+| [UI07: Login (overlay)](#ui07-login-overlay) |
+| [UI08: Signup page](#ui08-signup-page) |
+| [UI09: About page](#ui09-about-page) |
+| [UI10: Terms of Service page](#ui10-terms-of-service-page) |
+| [UI11: Banned User Notice page](#ui11-banned-user-notice-page) |
+| [UI12: Error page](#ui12-error-page)|
 
 ### UI01: Home page
 
