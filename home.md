@@ -370,6 +370,256 @@ The page showed when something is not found.
 
 **Figure 15.** [Error page](http://lbaw2174-piu.lbaw-prod.fe.up.pt/pages/404.php)
 
+## A5: Relational Schema, validation and schema refinement
+
+This artifact contains the Relational Schema obtained by mapping from the Conceptual Data Model. The Relational Schema includes the relation schema, attributes, domains, primary keys, foreign keys and other integrity rules: UNIQUE, DEFAULT, NOT NULL, CHECK.
+
+### 1. Relational Schema
+
+Relation schemas are specified in the compact notation: 
+
+| Relation reference | Relation Compact Notation                                    |
+|--------------------|--------------------------------------------------------------|
+| R01                | user(<ins>id</ins>, firstName **NN**, lastName **NN**, email **NN** **UK**, username **NN** **UK**, password **NN**, location, about, registeredOn **NN** **DF** Now)  |
+| R02                | global_mod(<ins>id</ins> → User)                        |
+| R03                | auction_mod(<ins>auction</ins> → Auction **NN**, <ins>user</ins> → User **NN**) |
+| R04                | admin(<ins>id</ins> → User)                            |
+| R05                | seller(<ins>id</ins> → User)                           |
+| R06                | image(<ins>id</ins>, path **NN**)                            |
+| R07                | vehicle(<ins>id</ins>, owner → User **NN**, brand **NN**, model **NN**, condition **NN** **CK** condition **IN** Condition, manufactureYear **NN** **CK** manufactureYear > 1800, horsepower **NN** **CK** horsepower > 0) |
+| R08                | profile_image(<ins>user</ins> → User **NN**, image → Image **NN**) |
+| R09                | vehicle_image(<ins>vehicle</ins> → Vehicle **NN**, <ins>image</ins> → Image **NN**, order **NN**) |
+| R10                | auction(<ins>id</ins>, name **NN**, vehicle → Vehicle **NN**, startingBid **NN** **CK** startingBid ≥ 0, creationTime **NN** **DF** Now **CK** creationTime ≤ CURRENT_TIMESTAMP, startingTime **NN** **DF** Now **CK** startingTime ≥ CURRENT_TIMESTAMP, endingTime **NN** **CK** endingTime > startingTime, auctionType **CK** auctionType **IN** AuctionType **DF** 'Public') |
+| R11                | auction_guest(<ins>user</ins> → User, <ins>auction</ins> → Auction) |
+| R12                | favorite_auction(<ins>user</ins> → User, <ins>auction</ins> → Auction) |
+| R13                | comment(<ins>id</ins>, user → User **NN**, auction → Auction **NN**, time **NN** **DF** Now, content **NN**) |
+| R14                | ban(<ins>id</ins>, user → User **NN**, createdBy → Admin **NN**, createdOn **NN** **DF** Now, start **NN** **DF** Now, end **NN** **CK** end > start, reason **NN**, banType **CK** banType **IN** BanType, auction → Auction **CK** (banType = 'AuctionBan' ⇔ auction ≠ **NULL**)) |
+
+### 2. Domains
+
+Specification of additional domains:
+
+| Domain Name | Domain Specification                                   |
+|-------------|--------------------------------------------------------|
+| NowTimeStamp   | TIMESTAMP DEFAULT CURRENT_TIMESTAMP                   |
+| Condition   | ENUM ('Mint', 'Clean', 'Average', 'Rough')             |
+| AuctionType | ENUM ('Public', 'Private')                             |
+| BanType     | ENUM ('BuyerBan', 'SellerBan', 'AllBan', 'AuctionBan') |
+
+### 3. Schema validation
+
+| **Table R01** (user) | |
+|----------------------|-|
+| **Keys:** { id }, { email }, { username } | |
+| **Functional Dependencies** | |
+| FD101 | { id } → { firstName, lastName, email, username, password, location, about, registeredOn } |
+| FD102 | { email } → { id, firstName, lastName, username, password, location, about, registeredOn } |
+| FD103 | { username } → { id, firstName, lastName, email, password, location, about, registeredOn } |
+| **NORMAL FORM** | BCNF |
+
+| **Table R02** (global_mod) | |
+|----------------------|-|
+| **Keys:** { id } | |
+| **NORMAL FORM** | BCNF |
+
+| **Table R03** (auction_mod) | |
+|----------------------|-|
+| **Keys:** { auction, user } | |
+| **NORMAL FORM** | BCNF |
+
+| **Table R04** (admin) | |
+|----------------------|-|
+| **Keys:** { id } | |
+| **NORMAL FORM** | BCNF |
+
+| **Table R05** (seller) | |
+|----------------------|-|
+| **Keys:** { id } | |
+| **NORMAL FORM** | BCNF |
+
+| **Table R06** (image) | |
+|----------------------|-|
+| **Keys:** { id } | |
+| **Functional Dependencies** | |
+| FD601 | { id } → { path } |
+| **NORMAL FORM** | BCNF |
+
+| **Table R07** (vehicle) | |
+|----------------------|-|
+| **Keys:** { id } | |
+| **Functional Dependencies** | |
+| FD701 | { id } → { owner, brand, model, condition, manufactureYear, horsepower } |
+| **NORMAL FORM** | BCNF |
+
+| **Table R08** (profile_image) | |
+|----------------------|-|
+| **Keys:** { user } | |
+| **Functional Dependencies** | |
+| FD801 | { user } → { image } |
+| **NORMAL FORM** | BCNF |
+
+| **Table R09** (vehicle_image) | |
+|----------------------|-|
+| **Keys:** { vehicle, image } | |
+| **Functional Dependencies** | |
+| FD901 | { vehicle, image } → { order } |
+| **NORMAL FORM** | BCNF |
+
+| **Table R10** (auction) | |
+|----------------------|-|
+| **Keys:** { id } | |
+| **Functional Dependencies** | |
+| FD1001 | { id } → { name, vehicle, startingBid, startingTime, endingTime, auctionType } |
+| **NORMAL FORM** | BCNF |
+
+| **Table R11** (auction_guest) | |
+|----------------------|-|
+| **Keys:** { user, auction } | |
+| **NORMAL FORM** | BCNF |
+
+| **Table R12** (favourite_auction) | |
+|----------------------|-|
+| **Keys:** { user, auction } | |
+| **NORMAL FORM** | BCNF |
+
+| **Table R13** (comment) | |
+|----------------------|-|
+| **Keys:** { id } | |
+| **Functional Dependencies** | |
+| FD1301 | { id } → { user, auction, time, content } |
+| **NORMAL FORM** | BCNF |
+
+| **Table R14** (ban) | |
+|----------------------|-|
+| **Keys:** { id } | |
+| **Functional Dependencies** | |
+| FD1401 | { id } → {  user, createdBy, createdOn, start, end, reason, banType, auction } |
+| **NORMAL FORM** | BCNF |
+
+### 4. SQL Code
+
+```sql=
+CREATE DOMAIN "NowTimeStamp" AS timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL;
+
+DROP TABLE IF EXISTS "users";
+DROP TABLE IF EXISTS "global_mod";
+DROP TABLE IF EXISTS "auction_mod";
+DROP TABLE IF EXISTS "admin";
+DROP TABLE IF EXISTS "seller";
+DROP TABLE IF EXISTS "image";
+DROP TABLE IF EXISTS "vehicle";
+DROP TABLE IF EXISTS "profile_image";
+DROP TABLE IF EXISTS "vehicle_image";
+DROP TABLE IF EXISTS "auction";
+DROP TABLE IF EXISTS "auction_guest";
+DROP TABLE IF EXISTS "favourite_auction";
+DROP TABLE IF EXISTS "comment";
+DROP TABLE IF EXISTS "ban";
+
+CREATE TABLE "users" (
+    id SERIAL,
+    firstName text NOT NULL,
+    lastName text NOT NULL,
+    email text NOT NULL UNIQUE,
+    username text NOT NULL UNIQUE,
+    password text NOT NULL,
+    location text,
+    about text,
+    registeredOn NowTimeStamp
+);
+
+CREATE TABLE "global_mod" (
+    id integer PRIMARY KEY REFERENCES "user"(id) ON DELETE CASCADE
+);
+
+CREATE TABLE "auction_mod" (
+    auction integer PRIMARY KEY REFERENCES "auction"(id),
+    user integer PRIMARY KEY REFERENCES "user"(id) ON DELETE CASCADE
+);
+
+CREATE TABLE "admin" (
+    id integer PRIMARY KEY REFERENCES "user"(id) ON DELETE CASCADE
+);
+
+CREATE TABLE "seller" (
+    id integer PRIMARY KEY REFERENCES "user"(id) ON DELETE CASCADE
+);
+
+CREATE TABLE "image" (
+    id SERIAL,
+    path text NOT NULL
+);
+
+CREATE TABLE "vehicle" (
+    id SERIAL,
+    owner integer REFERENCES "user"(id) NOT NULL,
+    brand text NOT NULL,
+    model text NOT NULL,
+    condition text NOT NULL DEFAULT 'Mint'::text,
+    manufactureYear integer NOT NULL CHECK ((manufactureYear > 1800)),
+    horsepower integer NOT NULL CHECK ((horsepower > 0)),
+    CONSTRAINT condition CHECK ((TYPE = ANY (ARRAY[‘Mint’::text, ‘Clean’::text, ‘Average’::text, ‘Rough’::text])))
+);
+
+CREATE TABLE "profile_image" (
+    user integer PRIMARY KEY REFERENCES "user"(id) NOT NULL,
+    image integer REFERENCES "image"(id) ON DELETE CASCADE NOT NULL
+);
+
+CREATE TABLE "vehicle_image" (
+    vehicle integer PRIMARY KEY REFERENCES "vehicle"(id) NOT NULL,
+    image integer PRIMARY KEY REFERENCES "image"(id) ON DELETE CASCADE NOT NULL,
+    order integer
+);
+    
+CREATE TABLE "auction" (
+    id SERIAL,
+    name text NOT NULL,
+    vehicle integer REFERENCES "vehicle"(id) NOT NULL,
+    startingBid integer NOT NULL,
+    creationTime NowTimeStamp,
+    startingTime NowTimeStamp, 
+    endingTime, timestamp NOT NULL,
+    auctionType text NOT NULL DEFAULT 'Public'::text,
+    CONSTRAINT auctionType CHECK ((TYPE = ANY (ARRAY[‘Public’::text, ‘Private’::text]))),
+    CONSTRAINT startingBid CHECK ((startingBid > 0)),
+    CONSTRAINT startingTime CHECK ((startingTime >= CURRENT_TIMESTAMP)),
+    CONSTRAINT endingTime CHECK ((endingTime >= startingBid))
+);
+
+CREATE TABLE "auction_guest" (
+    user integer PRIMARY KEY REFERENCES "user"(id),
+    auction integer PRIMARY KEY REFERENCES "auction"(id)
+);
+
+CREATE TABLE "favourite_auction" (
+    user integer PRIMARY KEY REFERENCES "user"(id),
+    auction integer PRIMARY KEY REFERENCES "auction"(id)
+);
+
+CREATE TABLE "comment" (
+    id SERIAL,
+    user integer REFERENCES "user"(id) NOT NULL,
+    auction integer REFERENCES "auction"(id) NOT NULL,
+    time NowTimeStamp,
+    content text NOT NULL
+);
+
+CREATE TABLE "ban" (
+    id SERIAL,
+    user integer REFERENCES "user"(id) NOT NULL,
+    createdBy integer REFERENCES "admin"(user) NOT NULL,
+    createdOn NowTimeStamp,
+    start NowTimeStamp,
+    end timestamp NOT NULL,
+    reason text NOT NULL,
+    banType text NOT NULL,
+    auction id REFERENCES "auction"(id)
+    CONSTRAINT banType CHECK ((TYPE = ANY (ARRAY[‘BuyerBan’::text, ‘SellerBan’::text, AllBan’::text, ‘AuctionBan’::text]))),
+    CONSTRAINT auction CHECK ((banType <> 'AuctionBan'::text) OR (banType = 'AuctionBan'::text AND auction IS NOT NULL))
+```
+
+
 ## Revision history
 Changes made to the first submission:
 
