@@ -375,6 +375,7 @@ The page showed when something is not found.
 ### 1. Class diagram
 
 ![TokyoDriftAuction_LBAW](uploads/779b7e3fcdbf0c97a753e0864c49419b/TokyoDriftAuction_LBAW.png)
+
 ## A5: Relational Schema, validation and schema refinement
 
 This artifact contains the Relational Schema obtained by mapping from the Conceptual Data Model. The Relational Schema includes the relation schema, attributes, domains, primary keys, foreign keys and other integrity rules: UNIQUE, DEFAULT, NOT NULL, CHECK.
@@ -397,7 +398,7 @@ Relation schemas are specified in the compact notation:
 | R10 | vehicle_image(<ins>vehicle</ins> → vehicle **NN**, <ins>image</ins> → image **NN**, order **NN**) |
 | R11 | auction_guest(<ins>user</ins> → User, <ins>auction</ins> → auction) |
 | R12 | favorite_auction(<ins>user</ins> → user, <ins>auction</ins> → auction) |
-| R13 | comment(<ins>id</ins>, user → user **NN**, auction → auction **NN**, time **NN** **DF** Now, content **NN**) |
+| R13 | auction_comment(<ins>id</ins>, user → user **NN**, auction → auction **NN**, time **NN** **DF** Now, content **NN**) |
 | R14 | ban(<ins>id</ins>, user → user **NN**, createdBy → admin **NN**, createdOn **NN** **DF** Now, start **NN** **DF** Now, end **NN** **CK** end > start, reason **NN**, banType **CK** banType **IN** BanType, auction → auction **CK** (banType = 'AuctionBan' ⇔ auction ≠ **NULL**)) |
 | R15 | bidding(<ins>id</ins>, user → user **NN**, auction → auction **NN**, amount **NN** **CK** amout > 0, createdOn **NN** **DF** Now) |
 
@@ -488,7 +489,7 @@ Specification of additional domains:
 | **Keys:** { user_id, auction_id } | |
 | **NORMAL FORM** | BCNF |
 
-| **Table R13** (comment) | |
+| **Table R13** (auction_comment) | |
 |----------------------|-|
 | **Keys:** { id } | |
 | **Functional Dependencies** | |
@@ -509,12 +510,17 @@ Specification of additional domains:
 | FD1401 | { id } → {  user_id, auction_id, amount, createdOn } |
 | **NORMAL FORM** | BCNF |
 
+All relations are in the Boyce–Codd Normal Form (BCNF), because for every one of its dependencies X → Y, at least one of the following conditions hold:
+
+*X → Y is a trivial functional dependency (Y ⊆ X),
+X is a superkey for schema R.*
+
+Thus, the relational schema is also in the BCNF and therefore there is no need for it to be refined using normalisation. 
 
 ### 4. SQL Code
 
 ```sql=
-
-DROP DOMAIN IF EXISTS public.nowtimestamp CASCADE;
+DROP DOMAIN IF EXISTS nowtimestamp CASCADE;
 DROP TABLE IF EXISTS "user" CASCADE;
 DROP TABLE IF EXISTS "global_mod" CASCADE;
 DROP TABLE IF EXISTS "admin" CASCADE;
@@ -643,6 +649,7 @@ CREATE TABLE "bidding" (
 );
 
 ```
+
 
 
 
