@@ -399,7 +399,7 @@ Relation schemas are specified in the compact notation:
 | R11 | auction_guest(<ins>user</ins> → User, <ins>auction</ins> → auction) |
 | R12 | favorite_auction(<ins>user</ins> → user, <ins>auction</ins> → auction) |
 | R13 | auction_comment(<ins>id</ins>, user → user **NN**, auction → auction **NN**, time **NN** **DF** Now, content **NN**) |
-| R14 | ban(<ins>id</ins>, user → user **NN**, createdBy → admin **NN**, createdOn **NN** **DF** Now, start **NN** **DF** Now, end **NN** **CK** end > start, reason **NN**, banType **CK** banType **IN** BanType, auction → auction **CK** (banType = 'AuctionBan' ⇔ auction ≠ **NULL**)) |
+| R14 | ban(<ins>id</ins>, user → user **NN**, createdBy → user **NN**, createdOn **NN** **DF** Now, start **NN** **DF** Now, end **NN** **CK** end > start, reason **NN**, banType **CK** banType **IN** BanType, auction → auction **CK** (banType = 'AuctionBan' ⇔ auction ≠ **NULL**)) |
 | R15 | bidding(<ins>id</ins>, user → user **NN**, auction → auction **NN**, amount **NN** **CK** amout > 0, createdOn **NN** **DF** Now) |
 
 ### 2. Domains
@@ -630,7 +630,7 @@ CREATE TABLE "auction_comment" (
 CREATE TABLE "ban" (
     id SERIAL PRIMARY KEY,
     user_id integer REFERENCES "user"(id) NOT NULL,
-    createdBy integer REFERENCES "admin"(id) NOT NULL,
+    createdBy integer REFERENCES "user"(id) NOT NULL,
     createdOn nowtimestamp,
     startTime nowtimestamp,
     endTime timestamp NOT NULL,
@@ -649,7 +649,6 @@ CREATE TABLE "bidding" (
 );
 
 ```
-
 
 
 
