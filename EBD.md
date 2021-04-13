@@ -4,7 +4,15 @@
 
 ### 1. Class diagram
 
+The Conceptual Domain Model contains the identification and description of the entities of the domain and the relationships between them in an UML class diagram.
+
+The diagram of Figure 1 presents the main organisational entities, the relationships between them, attributes and their domains, and the multiplicity of relationships for Tokyo Drift Auction House. 
+
 ![TokyoDriftAuction_LBAW](uploads/779b7e3fcdbf0c97a753e0864c49419b/TokyoDriftAuction_LBAW.png)
+
+Figure 1: UML conceptual data model
+
+The "diagrams.net" tool was used.
 
 ## A5: Relational Schema, validation and schema refinement
 
