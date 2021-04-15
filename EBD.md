@@ -47,7 +47,7 @@ Specification of additional domains:
 | Domain Name     | Domain Specification                                                           |
 |-----------------|--------------------------------------------------------------------------------|
 | PASTTIMESTAMP   | TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP CHECK(VALUE <= CURRENT_TIMESTAMP) |
-| FUTURETIMESTAMP | TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP CHECK(VALUE >= CURRENT_TIMESTAMP) |
+| FUTURETIMESTAMP | TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP |
 | EUROCENTS       | INTEGER NOT NULL                                                               |
 | EMAIL_T         | TEXT CHECK(VALUE LIKE '_%@_%.__%')                                             |
 | CONDITION_T     | ENUM ('Mint', 'Clean', 'Average', 'Rough')                                     |
