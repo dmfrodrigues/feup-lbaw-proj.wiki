@@ -8,7 +8,7 @@ The Conceptual Domain Model contains the identification and description of the e
 
 The diagram of Figure 1 presents the main organisational entities, the relationships between them, attributes and their domains, and the multiplicity of relationships for Tokyo Drift Auction House. 
 
-![TokyoDriftAuction_LBAW](uploads/779b7e3fcdbf0c97a753e0864c49419b/TokyoDriftAuction_LBAW.png)
+![uml](img/uml.svg)
 
 Figure 1: UML conceptual data model
 
@@ -24,32 +24,35 @@ Relation schemas are specified in the compact notation:
 
 | Relation reference | Relation Compact Notation                                    |
 |--------------------|--------------------------------------------------------------|
-| R01 | user(<ins>id</ins>, firstName **NN**, lastName **NN**, email **NN** **UK**, username **NN** **UK**, password **NN**, location, about, registeredOn **NN** **DF** Now)  |
+| R01 | user(<ins>id</ins>, firstName **NN**, lastName **NN**, email EMAIL_T **NN** **UK**, username **NN** **UK**, password **NN**, location, about, registeredOn PASTTIMESTAMP, profileImage → image)  |
 | R02 | global_mod(<ins>id</ins> → user)                        |
 | R03 | admin(<ins>id</ins> → user)                            |
 | R04 | seller(<ins>id</ins> → user)                           |
-| R05 | vehicle(<ins>id</ins>, owner → seller **NN**, brand **NN**, model **NN**, condition **NN** **CK** condition **IN** Condition, manufactureYear **NN** **CK** manufactureYear > 1800, horsepower **NN** **CK** horsepower > 0) |
-| R06 | auction(<ins>id</ins>, name **NN**, vehicle → vehicle **NN**, startingBid **NN** **CK** startingBid ≥ 0, creationTime **NN** **DF** Now **CK** creationTime ≤ CURRENT_TIMESTAMP, startingTime **NN** **DF** Now **CK** startingTime ≥ CURRENT_TIMESTAMP, endingTime **NN** **CK** endingTime > startingTime, auctionType **CK** auctionType **IN** AuctionType **DF** 'Public') |
-| R07 | auction_mod(<ins>auction</ins> → auction **NN**, <ins>user</ins> → user **NN**) |
+| R05 | vehicle(<ins>id</ins>, owner → user **NN**, brand **NN**, model **NN**, condition CONDITION_T **NN**, year **NN** **CK** year ≤ year(now), horsepower **NN** **CK** horsepower ≥ 0, description) |
+| R06 | auction(<ins>id</ins>, auction_name **NN**, vehicle_id → vehicle **NN**, startingBid EUROCENTS **CK** startingBid ≥ 0, creationTime PASTTIMESTAMP, startingTime **CK** startingTime ≥ creationTime, endingTime **NN** **CK** endingTime ≥ startingTime + 1hour, auctionType AUCTIONTYPE_T **NN** **DF** 'Public') |
+| R07 | auction_mod(<ins>auction_id</ins> → auction, <ins>user_id</ins> → user) |
 | R08 | image(<ins>id</ins>, path **NN**)                            |
-| R09 | profile_image(<ins>user</ins> → user **NN**, image → image **NN**) |
-| R10 | vehicle_image(<ins>vehicle</ins> → vehicle **NN**, <ins>image</ins> → image **NN**, order **NN**) |
-| R11 | auction_guest(<ins>user</ins> → User, <ins>auction</ins> → auction) |
-| R12 | favorite_auction(<ins>user</ins> → user, <ins>auction</ins> → auction) |
-| R13 | auction_comment(<ins>id</ins>, user → user **NN**, auction → auction **NN**, time **NN** **DF** Now, content **NN**) |
-| R14 | ban(<ins>id</ins>, user → user **NN**, createdBy → user **NN**, createdOn **NN** **DF** Now, start **NN** **DF** Now, end **NN** **CK** end > start, reason **NN**, banType **CK** banType **IN** BanType, auction → auction **CK** (banType = 'AuctionBan' ⇔ auction ≠ **NULL**)) |
-| R15 | bidding(<ins>id</ins>, user → user **NN**, auction → auction **NN**, amount **NN** **CK** amout > 0, createdOn **NN** **DF** Now) |
+| R09 | invoice(<ins>id</ins>, user_id → user **NN**, createdOn PASTTIMESTAMP, vatNumber VATNUMBER_T, value EUROCENTS **CK** value ≥ 0, description **NN**) |
+| R10 | vehicle_image(<ins>vehicle_id</ins> → vehicle, <ins>image_id</ins> → image, sequence_number **NN** **CK** sequence_number ≥ 0) **UK**(vehicle, sequence_number) |
+| R11 | auction_guest(<ins>user_id</ins> → User, <ins>auction_id</ins> → auction) |
+| R12 | favorite_auction(<ins>user_id</ins> → user, <ins>auction_id</ins> → auction) |
+| R13 | comment(<ins>id</ins>, user_id → user **NN**, auction → auction **NN**, time NowTimeStamp **CK** time ≤ now, content **NN**) |
+| R14 | ban(<ins>id</ins>, user_id → user **NN**, createdBy → user **NN**, createdOn PASTTIMESTAMP, startTime FUTURETIMESTAMP **CK** startTime ≥ createdOn, endTime FUTURETIMESTAMP **CK** end > start, reason **NN**, banType BANTYPE_T **NN**, auction_id → auction)  **CK** (banType = 'AuctionBan' ⇔ auction_id ≠ **NULL**) |
+| R15 | bid(<ins>id</ins>, user_id → user **NN**, auction_id → auction **NN**, amount EUROCENTS **CK** amount > 0, createdOn PASTTIMESTAMP) **CK** user ≠ auction.vehicle.user |
 
 ### 2. Domains
 
 Specification of additional domains:
 
-| Domain Name | Domain Specification                                   |
-|-------------|--------------------------------------------------------|
-| NowTimeStamp   | TIMESTAMP DEFAULT CURRENT_TIMESTAMP                   |
-| Condition   | ENUM ('Mint', 'Clean', 'Average', 'Rough')             |
-| AuctionType | ENUM ('Public', 'Private')                             |
-| BanType     | ENUM ('BuyerBan', 'SellerBan', 'AllBan', 'AuctionBan') |
+| Domain Name     | Domain Specification                                                           |
+|-----------------|--------------------------------------------------------------------------------|
+| PASTTIMESTAMP   | TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP CHECK(VALUE <= CURRENT_TIMESTAMP) |
+| FUTURETIMESTAMP | TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP CHECK(VALUE >= CURRENT_TIMESTAMP) |
+| EUROCENTS       | INTEGER NOT NULL                                                               |
+| EMAIL_T         | TEXT CHECK(VALUE LIKE '_%@_%.__%')                                             |
+| CONDITION_T     | ENUM ('Mint', 'Clean', 'Average', 'Rough')                                     |
+| AUCTIONTYPE_T   | ENUM ('Public', 'Private')                                                     |
+| BANTYPE_T       | ENUM ('BuyerBan', 'SellerBan', 'AllBan', 'AuctionBan')                         |
 
 ### 3. Schema validation
 
@@ -57,9 +60,9 @@ Specification of additional domains:
 |----------------------|-|
 | **Keys:** { id }, { email }, { username } | |
 | **Functional Dependencies** | |
-| FD101 | { id } → { firstName, lastName, email, username, password, location, about, registeredOn } |
-| FD102 | { email } → { id, firstName, lastName, username, password, location, about, registeredOn } |
-| FD103 | { username } → { id, firstName, lastName, email, password, location, about, registeredOn } |
+| FD101 | { id } → { firstName, lastName, email, username, password, location, about, registeredOn, profileImage } |
+| FD102 | { email } → { id, firstName, lastName, username, password, location, about, registeredOn, profileImage } |
+| FD103 | { username } → { id, firstName, lastName, email, password, location, about, registeredOn, profileImage } |
 | **NORMAL FORM** | BCNF |
 
 | **Table R02** (global_mod) | |
@@ -81,14 +84,14 @@ Specification of additional domains:
 |----------------------|-|
 | **Keys:** { id } | |
 | **Functional Dependencies** | |
-| FD201 | { id } → { owner, brand, model, condition, manufactureYear, horsepower } |
+| FD201 | { id } → { owner, brand, model, condition, year, horsepower, description } |
 | **NORMAL FORM** | BCNF |
 
 | **Table R06** (auction) | |
 |----------------------|-|
 | **Keys:** { id } | |
 | **Functional Dependencies** | |
-| FD301 | { id } → { name, vehicle, startingBid, startingTime, endingTime, auctionType } |
+| FD301 | { id } → { name, vehicle_id, startingBid, startingTime, endingTime, auctionType } |
 | **NORMAL FORM** | BCNF |
 
 | **Table R07** (auction_mod) | |
@@ -103,18 +106,19 @@ Specification of additional domains:
 | FD801 | { id } → { path } |
 | **NORMAL FORM** | BCNF |
 
-| **Table R09** (profile_image) | |
+| **Table R09** (invoice) | |
 |----------------------|-|
-| **Keys:** { user_id } | |
+| **Keys:** { id } | |
 | **Functional Dependencies** | |
-| FD901 | { user_id } → { image } |
+| FD901 | { id } → { user_id, createdOn, vatNumber, value, description } |
 | **NORMAL FORM** | BCNF |
 
 | **Table R10** (vehicle_image) | |
 |----------------------|-|
-| **Keys:** { vehicle, image } | |
+| **Keys:** { vehicle_id, image_id }, { vehicle_id, sequence_number } | |
 | **Functional Dependencies** | |
-| FD1001 | { vehicle, image } → { order } |
+| FD1001 | { vehicle_id, image_id } → { sequence_number } |
+| FD1002 | { vehicle_id, sequence_number } → { image_id } |
 | **NORMAL FORM** | BCNF |
 
 | **Table R11** (auction_guest) | |
@@ -127,7 +131,7 @@ Specification of additional domains:
 | **Keys:** { user_id, auction_id } | |
 | **NORMAL FORM** | BCNF |
 
-| **Table R13** (auction_comment) | |
+| **Table R13** (comment) | |
 |----------------------|-|
 | **Keys:** { id } | |
 | **Functional Dependencies** | |
@@ -141,149 +145,169 @@ Specification of additional domains:
 | FD1401 | { id } → {  user_id, createdBy, createdOn, start, end, reason, banType, auction_id } |
 | **NORMAL FORM** | BCNF |
 
-| **Table R15** (bidding) | |
+| **Table R15** (bid) | |
 |----------------------|-|
 | **Keys:** { id } | |
 | **Functional Dependencies** | |
-| FD1401 | { id } → {  user_id, auction_id, amount, createdOn } |
+| FD1401 | { id } → {  user_id, auction_id, amount, time } |
 | **NORMAL FORM** | BCNF |
 
 All relations are in the Boyce–Codd Normal Form (BCNF), because for every one of its dependencies X → Y, at least one of the following conditions hold:
 
-*X → Y is a trivial functional dependency (Y ⊆ X),
+*X → Y is a trivial functional dependency (Y ⊆ X),  
 X is a superkey for schema R.*
 
 Thus, the relational schema is also in the BCNF and therefore there is no need for it to be refined using normalisation. 
 
 ### 4. SQL Code
 
-```sql=
-DROP DOMAIN IF EXISTS nowtimestamp CASCADE;
-DROP TABLE IF EXISTS "user" CASCADE;
-DROP TABLE IF EXISTS "global_mod" CASCADE;
-DROP TABLE IF EXISTS "admin" CASCADE;
-DROP TABLE IF EXISTS "seller" CASCADE;
-DROP TABLE IF EXISTS "vehicle" CASCADE;
-DROP TABLE IF EXISTS "auction" CASCADE;
-DROP TABLE IF EXISTS "auction_mod" CASCADE;
-DROP TABLE IF EXISTS "image" CASCADE;
-DROP TABLE IF EXISTS "profile_image" CASCADE;
-DROP TABLE IF EXISTS "vehicle_image" CASCADE;
-DROP TABLE IF EXISTS "auction_guest" CASCADE;
-DROP TABLE IF EXISTS "favourite_auction" CASCADE;
-DROP TABLE IF EXISTS "auction_comment" CASCADE;
-DROP TABLE IF EXISTS "ban" CASCADE;
-DROP TABLE IF EXISTS "bidding" CASCADE;
+```sql
+DROP DOMAIN IF EXISTS PASTTIMESTAMP     CASCADE;
+DROP DOMAIN IF EXISTS FUTURETIMESTAMP   CASCADE;
+DROP DOMAIN IF EXISTS EUROCENTS         CASCADE;
+DROP DOMAIN IF EXISTS EMAIL_T           CASCADE;
+DROP TYPE   IF EXISTS CONDITION_T       CASCADE;
+DROP TYPE   IF EXISTS AUCTIONTYPE_T     CASCADE;
+DROP TYPE   IF EXISTS BANTYPE_T         CASCADE;
 
-CREATE DOMAIN nowtimestamp AS timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL;
+DROP TABLE IF EXISTS "user"                 CASCADE;
+DROP TABLE IF EXISTS "global_mod"           CASCADE;
+DROP TABLE IF EXISTS "admin"                CASCADE;
+DROP TABLE IF EXISTS "seller"               CASCADE;
+DROP TABLE IF EXISTS "vehicle"              CASCADE;
+DROP TABLE IF EXISTS "auction"              CASCADE;
+DROP TABLE IF EXISTS "auction_mod"          CASCADE;
+DROP TABLE IF EXISTS "image"                CASCADE;
+DROP TABLE IF EXISTS "invoice"              CASCADE;
+DROP TABLE IF EXISTS "vehicle_image"        CASCADE;
+DROP TABLE IF EXISTS "auction_guest"        CASCADE;
+DROP TABLE IF EXISTS "favourite_auction"    CASCADE;
+DROP TABLE IF EXISTS "comment"              CASCADE;
+DROP TABLE IF EXISTS "ban"                  CASCADE;
+DROP TABLE IF EXISTS "bid"                  CASCADE;
+
+CREATE DOMAIN   PASTTIMESTAMP   AS TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP CHECK(VALUE <= CURRENT_TIMESTAMP);
+CREATE DOMAIN   FUTURETIMESTAMP AS TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP;
+CREATE DOMAIN   EUROCENTS       AS INTEGER      NOT NULL;
+CREATE DOMAIN   EMAIL_T         AS TEXT         CHECK(VALUE LIKE '_%@_%.__%');
+CREATE TYPE     CONDITION_T     AS ENUM ('Mint', 'Clean', 'Average', 'Rough');
+CREATE TYPE     AUCTIONTYPE_T   AS ENUM ('Public', 'Private');
+CREATE TYPE     BANTYPE_T       AS ENUM ('BuyerBan', 'SellerBan', 'AllBan', 'AuctionBan');
+
+CREATE TABLE "image" (
+    id      SERIAL  PRIMARY KEY,
+    path    TEXT    NOT NULL
+);
 
 CREATE TABLE "user" (
-    id SERIAL PRIMARY KEY,
-    firstName text NOT NULL,
-    lastName text NOT NULL,
-    email text NOT NULL UNIQUE,
-    username text NOT NULL UNIQUE,
-    password text NOT NULL,
-    location text,
-    about text,
-    registeredOn nowtimestamp
+    id              SERIAL          PRIMARY KEY,
+    firstName       TEXT            NOT NULL,
+    lastName        TEXT            NOT NULL,
+    email           EMAIL_T         NOT NULL UNIQUE,
+    username        TEXT            NOT NULL UNIQUE,
+    password        TEXT            NOT NULL,
+    location        TEXT            ,
+    about           TEXT            ,
+    registeredOn    PASTTIMESTAMP   ,
+    profileImage    INTEGER         REFERENCES "image"(id)
 );
 
 CREATE TABLE "global_mod" (
-    id integer PRIMARY KEY REFERENCES "user"(id) ON DELETE CASCADE
+    id INTEGER PRIMARY KEY REFERENCES "user"(id) ON DELETE CASCADE
 );
 
 CREATE TABLE "admin" (
-    id integer PRIMARY KEY REFERENCES "user"(id) ON DELETE CASCADE
+    id INTEGER PRIMARY KEY REFERENCES "user"(id) ON DELETE CASCADE
 );
 
 CREATE TABLE "seller" (
-    id integer PRIMARY KEY REFERENCES "user"(id) ON DELETE CASCADE
+    id INTEGER PRIMARY KEY REFERENCES "user"(id) ON DELETE CASCADE
 );
 
 CREATE TABLE "vehicle" (
-    id SERIAL PRIMARY KEY,
-    owner integer REFERENCES "seller"(id) NOT NULL,
-    brand text NOT NULL,
-    model text NOT NULL,
-    condition text NOT NULL DEFAULT 'Mint' CHECK (condition IN ('Mint', 'Clean', 'Average', 'Rough')),
-    manufactureYear integer NOT NULL CHECK (manufactureYear > 1800),
-    horsepower integer NOT NULL CHECK (horsepower > 0)
+    id          SERIAL      PRIMARY KEY,
+    owner       INTEGER     REFERENCES "user"(id) NOT NULL,
+    brand       TEXT        NOT NULL,
+    model       TEXT        NOT NULL,
+    condition   CONDITION_T NOT NULL DEFAULT 'Mint',
+    year        INTEGER     NOT NULL CHECK(year <= date_part('year', CURRENT_TIMESTAMP)),
+    horsepower  INTEGER     NOT NULL CHECK(horsepower >= 0),
+    description TEXT        NOT NULL
 );
 
 CREATE TABLE "auction" (
-    id SERIAL PRIMARY KEY,
-    auction_name text NOT NULL,
-    vehicle integer REFERENCES "vehicle"(id) NOT NULL,
-    startingBid integer NOT NULL CHECK (startingBid > 0),
-    creationTime nowtimestamp,
-    startingTime nowtimestamp CHECK (startingTime >= CURRENT_TIMESTAMP), 
-    endingTime timestamp NOT NULL CHECK (endingTime >= startingTime),
-    auctionType text NOT NULL DEFAULT 'Public' CHECK (auctionType IN ('Public', 'Private'))
+    id              SERIAL          PRIMARY KEY,
+    auction_name    TEXT            NOT NULL,
+    vehicle_id      INTEGER         NOT NULL REFERENCES "vehicle"(id),
+    startingBid     EUROCENTS       CHECK (startingBid >= 0),
+    creationTime    PASTTIMESTAMP   ,
+    startingTime    TIMESTAMP       NOT NULL CHECK (startingTime >= creationTime),
+    endingTime      TIMESTAMP       NOT NULL CHECK (endingTime >= startingTime + INTERVAL '1 hour'),
+    auctionType     AUCTIONTYPE_T   NOT NULL DEFAULT 'Public'
 );
 
 CREATE TABLE "auction_mod" (
-	user_id integer REFERENCES "user"(id) ON DELETE CASCADE,
-    auction_id integer REFERENCES "auction"(id),
+	user_id     INTEGER     REFERENCES "user"(id) ON DELETE CASCADE,
+    auction_id  INTEGER     REFERENCES "auction"(id),
 	PRIMARY KEY(user_id, auction_id)
 );
 
-CREATE TABLE "image" (
-    id SERIAL PRIMARY KEY,
-    path text NOT NULL
-);
-
-CREATE TABLE "profile_image" (
-    user_id integer PRIMARY KEY REFERENCES "user"(id) NOT NULL,
-    image integer REFERENCES image(id) ON DELETE CASCADE NOT NULL
+CREATE TABLE "invoice" (
+    id          SERIAL          PRIMARY KEY,
+    user_id     INTEGER         NOT NULL REFERENCES "user"(id),
+    createdOn   PASTTIMESTAMP   ,
+    vatNumber   VATNUMBER_T     ,
+    value       EUROCENTS       CHECK(value >= 0),
+    description TEXT            NOT NULL
 );
 
 CREATE TABLE "vehicle_image" (
-    vehicle integer REFERENCES "vehicle"(id) NOT NULL,
-    image integer REFERENCES "image"(id) ON DELETE CASCADE NOT NULL,
-    sequence_number integer,
-	PRIMARY KEY(vehicle, image)
+    vehicle_id      INTEGER     NOT NULL REFERENCES "vehicle"(id),
+    image_id        INTEGER     NOT NULL REFERENCES "image"(id) ON DELETE CASCADE,
+    sequence_number INTEGER     NOT NULL CHECK(sequence_number >= 0),
+	PRIMARY KEY(vehicle, image),
+    UNIQUE(vehicle, sequence_number)
 );
 
 CREATE TABLE "auction_guest" (
-    user_id integer REFERENCES "user"(id),
-    auction_id integer REFERENCES "auction"(id),
+    user_id     INTEGER     REFERENCES "user"(id),
+    auction_id  INTEGER     REFERENCES "auction"(id),
 	PRIMARY KEY(user_id, auction_id)
 );
 
 CREATE TABLE "favourite_auction" (
-    user_id integer REFERENCES "user"(id),
-    auction_id integer REFERENCES "auction"(id),
+    user_id     INTEGER     REFERENCES "user"(id),
+    auction_id  INTEGER     REFERENCES "auction"(id),
 	PRIMARY KEY(user_id, auction_id)
 );
 
-CREATE TABLE "auction_comment" (
-    id SERIAL PRIMARY KEY,
-    user_id integer REFERENCES "user"(id) NOT NULL,
-    auction_id integer REFERENCES "auction"(id) NOT NULL,
-    createdOn nowtimestamp,
-    content text NOT NULL
+CREATE TABLE "comment" (
+    id          SERIAL          PRIMARY KEY,
+    user_id     INTEGER         NOT NULL REFERENCES "user"(id),
+    auction_id  INTEGER         NOT NULL REFERENCES "auction"(id),
+    createdOn   PASTTIMESTAMP   ,
+    content     TEXT            NOT NULL
 );
 
 CREATE TABLE "ban" (
-    id SERIAL PRIMARY KEY,
-    user_id integer REFERENCES "user"(id) NOT NULL,
-    createdBy integer REFERENCES "user"(id) NOT NULL,
-    createdOn nowtimestamp,
-    startTime nowtimestamp,
-    endTime timestamp NOT NULL,
-    reason text NOT NULL,
-    banType text NOT NULL CHECK (banType IN ('BuyerBan', 'SellerBan', 'AllBan', 'AuctionBan')),
-    auction_id integer REFERENCES "auction"(id)
-    CONSTRAINT auction_id CHECK ((banType <> 'AuctionBan') OR (banType = 'AuctionBan' AND auction_id IS NOT NULL))
+    id          SERIAL          PRIMARY KEY,
+    user_id     INTEGER         NOT NULL REFERENCES "user"(id),
+    createdBy   INTEGER         NOT NULL REFERENCES "user"(id),
+    createdOn   PASTTIMESTAMP   ,
+    startTime   FUTURETIMESTAMP CHECK(startTime >= createdOn),
+    endTime     FUTURETIMESTAMP CHECK(endTime > startTime),
+    reason      TEXT            NOT NULL,
+    banType     BANTYPE_T       NOT NULL,
+    auction_id  INTEGER         REFERENCES "auction"(id)
+    CONSTRAINT auction_id CHECK ((banType != 'AuctionBan') OR (banType = 'AuctionBan' AND auction_id IS NOT NULL))
 );
 
-CREATE TABLE "bidding" (
-    id SERIAL PRIMARY KEY,
-    user_id integer REFERENCES "user"(id) NOT NULL,
-    auction_id integer REFERENCES "auction"(id) NOT NULL,
-    amount integer NOT NULL CHECK (amount > 0),
-    createdOn nowtimestamp
+CREATE TABLE "bid" (
+    id          SERIAL          PRIMARY KEY,
+    user_id     INTEGER         REFERENCES "user"(id) NOT NULL,
+    auction_id  INTEGER         REFERENCES "auction"(id) NOT NULL,
+    amount      EUROCENTS       CHECK (amount > 0),
+    createdOn   PASTTIMESTAMP
 );
 
 ```

@@ -159,7 +159,7 @@ Actors are represented in Figure 1 and described in Table 1.
 | BR01 | No Spam | Anti-spam techniques should be employed to avoid auction spam, comment spam, or chat spam.|
 | BR02| Owner is Mod | An auction owner is automatically suggested as a moderator for that auction, except if he/she explicitly opts out.|
 | BR03| Ownership | Owner cannot bid in own auctions.|
-| BR04| Owner Deletion| When an Owner account is deleted, all its auctions are deleted, including ongoing auctions, that are immediately stopped.|
+| BR04| Owner Deletion| When an Owner account is deleted, all ongoing auctions are immediately stopped.|
 |BR05| User Deletion | When a User is deleted, his/her profile data is deleted, but the comments are maintained.|
 | BR06| Auction Creation Date | An auction opening date must be after its creation date.|
 | BR07| Auction Closing Date | An auction closing date must be at least 1 hour after the auction’s opening date.|
