@@ -669,18 +669,18 @@ USING hash(model);
 
 <table>
 <tr><th>Index</th><th>IDX04</th></tr>
-<tr><td>Related Queries</td><td>SELECT06</td></tr>
-<tr><td>Relation</td><td>"auction"</td></tr>
-<tr><td>Attribute</td><td>endingTime</td></tr>
-<tr><td>Type</td><td>B-tree</td></tr>
+<tr><td>Related Queries</td><td>SELECT15</td></tr>
+<tr><td>Relation</td><td>"bidding"</td></tr>
+<tr><td>Attribute</td><td>auction </td></tr>
+<tr><td>Type</td><td>Hash</td></tr>
 <tr><td>Cardinality</td><td>Medium</td></tr>
 <tr><td>Clustering</td><td>Yes</td></tr>
-<tr><td>Justification</td><td>Query SELECT06 allows to obtain all auctions and is executed very frequently. The index allows searching auctions by ending time range faster. It's clustered to allow for quick range queries. Cardinality is medium. </td></tr>
+<tr><td>Justification</td><td>Table "bidding" is very large and query SELECT15, used to get the current top bid of an auction, has to be fast because it's executed many times. Doesn't need range query support. Cardinality is medium so it's a good candidate for clustering.</td></tr>
 <tr><td colspan="2">  
 
 ```sql
-CREATE INDEX end_auction ON "auction"
-USING btree (endingTime); 
+CREATE INDEX auctions_bids ON "bidding"
+USING hash(auction ); 
 ```
 
 </td></tr>
