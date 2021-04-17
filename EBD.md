@@ -433,6 +433,25 @@ ORDER BY rank DESC;
 </td></tr>
 </table>
 
+<table>
+<tr><th>Query</th><th>SELECT15</th></tr>
+<tr><td>Description</td><td>Auction's top bid</td></tr>
+<tr><td>Frequency</td><td>Thousands per Day</td></tr>
+<tr><td colspan="2"> 
+
+```sql
+SELECT *
+FROM "bidding", "auction"
+WHERE 
+    "bidding".amount = (
+                    SELECT MAX(amount) 
+                    FROM "bidding", "auction" 
+                    WHERE "bidding".auction = "auction".id)
+```
+
+</td></tr>
+</table>
+
 #### 1.3. Frequent Updates
 
 <table>
