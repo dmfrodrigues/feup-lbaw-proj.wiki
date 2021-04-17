@@ -591,7 +591,7 @@ DELETE FROM "vehicle"
 #### 2.1. Performance Indices
 
 <table>
-<tr><th>Index</th><th>IDX03</th></tr>
+<tr><th>Index</th><th>IDX01</th></tr>
 <tr><td>Related Queries</td><td>SELECT10</td></tr>
 <tr><td>Relation</td><td>"vehicle"</td></tr>
 <tr><td>Attribute</td><td>owner</td></tr>
@@ -609,6 +609,44 @@ USING hash(owner);
 </td></tr>
 </table>
 
+
+<table>
+<tr><th>Index</th><th>IDX02</th></tr>
+<tr><td>Related Queries</td><td>SELECT13</td></tr>
+<tr><td>Relation</td><td>"auction_comment"</td></tr>
+<tr><td>Attribute</td><td>auction</td></tr>
+<tr><td>Type</td><td>Hash</td></tr>
+<tr><td>Cardinality</td><td>Medium</td></tr>
+<tr><td>Clustering</td><td>Yes</td></tr>
+<tr><td>Justification</td><td>Table "auction_comment" is very large and query SELECT13, used to get all comments under an auction, has to be fast because it's executed many times. Doesn't need range query support. Cardinality is medium so it's a good candidate for clustering.</td></tr>
+<tr><td colspan="2">  
+
+```sql
+CREATE INDEX auctions_comments ON "auction_comment"
+USING hash(auction); 
+```
+
+</td></tr>
+</table>
+
+<table>
+<tr><th>Index</th><th>IDX03</th></tr>
+<tr><td>Related Queries</td><td>SELECT12</td></tr>
+<tr><td>Relation</td><td>"vehicle"</td></tr>
+<tr><td>Attribute</td><td>model</td></tr>
+<tr><td>Type</td><td>Hash</td></tr>
+<tr><td>Cardinality</td><td>Medium</td></tr>
+<tr><td>Clustering</td><td>Yes</td></tr>
+<tr><td>Justification</td><td>Table "vehicle" is very large and query SELECT12, which is used to get all vehicles of a given model, has to be fast because it's executed many times. Doesn't need range query support. Cardinality is medium so it's a good candidate for clustering.</td></tr>
+<tr><td colspan="2">  
+
+```sql
+CREATE INDEX vehicle_models ON "vehicle"
+USING hash(model); 
+```
+
+</td></tr>
+</table>
 
 <table>
 <tr><th>Index</th><th>IDX04</th></tr>
@@ -629,10 +667,29 @@ USING btree (endingTime);
 </td></tr>
 </table>
 
+<table>
+<tr><th>Index</th><th>IDX05</th></tr>
+<tr><td>Related Queries</td><td>SELECT06</td></tr>
+<tr><td>Relation</td><td>"auction"</td></tr>
+<tr><td>Attribute</td><td>endingTime</td></tr>
+<tr><td>Type</td><td>B-tree</td></tr>
+<tr><td>Cardinality</td><td>Medium</td></tr>
+<tr><td>Clustering</td><td>Yes</td></tr>
+<tr><td>Justification</td><td>Query SELECT06 allows to obtain all auctions and is executed very frequently. The index allows searching auctions by ending time range faster. It's clustered to allow for quick range queries. Cardinality is medium. </td></tr>
+<tr><td colspan="2">  
+
+```sql
+CREATE INDEX end_auction ON "auction"
+USING btree (endingTime); 
+```
+
+</td></tr>
+</table>
+
 #### 2.2. Full-text Search Indices
 
 <table>
-<tr><th>Index</th><th>IDX05</th></tr>
+<tr><th>Index</th><th>IDX06</th></tr>
 <tr><td>Related Queries</td><td>SELECT14</td></tr>
 <tr><td>Relation</td><td>"auction"</td></tr>
 <tr><td>Attribute</td><td>auction_name</td></tr>
