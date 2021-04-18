@@ -38,7 +38,7 @@ Relation schemas are specified in the compact notation:
 | R12 | favorite_auction(<ins>user_id</ins> → user, <ins>auction_id</ins> → auction) |
 | R13 | comment(<ins>id</ins>, user_id → user **NN**, auction → auction **NN**, time NowTimeStamp **CK** time ≤ now, content **NN**) |
 | R14 | ban(<ins>id</ins>, user_id → user **NN**, createdBy → user **NN**, createdOn PASTTIMESTAMP, startTime FUTURETIMESTAMP **CK** startTime ≥ createdOn, endTime FUTURETIMESTAMP **CK** end > start, reason **NN**, banType BANTYPE_T **NN**, auction_id → auction)  **CK** (banType = 'AuctionBan' ⇔ auction_id ≠ **NULL**) |
-| R15 | bid(<ins>id</ins>, user_id → user **NN**, auction_id → auction **NN**, amount EUROCENTS **CK** amount > 0, createdOn PASTTIMESTAMP) **CK** user ≠ auction.vehicle.user |
+| R15 | bid(<ins>id</ins>, user_id → user **NN**, auction_id → auction **NN**, amount EUROCENTS **CK** amount > 0, createdOn PASTTIMESTAMP) **CK** user ≠ auction.vehicle.user **CK** createdOn < auction.endingTime |
 
 ### 2. Domains
 
@@ -823,6 +823,37 @@ CREATE TRIGGER cant_bid_own_auction
 
 </td></tr>
 </table>
+
+<table>
+<tr><th>Trigger</th><th>TRIGGER04</th></tr>
+<tr><td>Description</td><td>A bid can only be placed before the auction ends.</td></tr>
+<tr><td colspan="2">  
+
+```sql
+CREATE FUNCTION cant_bid_auction_over() RETURNS TRIGGER AS
+$BODY$
+BEGIN
+    IF NEW.createdOn >= (
+        SELECT endingTime
+        FROM "auction"
+        WHERE id = NEW.auction_id
+    ) THEN
+        RAISE EXCEPTION 'Bid cannot be placed after auction is over';
+    END IF;
+    RETURN NEW;
+END
+$BODY$
+LANGUAGE plpgsql;
+
+CREATE TRIGGER cant_bid_auction_over
+    BEFORE INSERT OR UPDATE ON "bid"
+    FOR EACH ROW
+    EXECUTE PROCEDURE cant_bid_auction_over();
+```
+
+</td></tr>
+</table>
+
 
 ### 4. Transactions
 
