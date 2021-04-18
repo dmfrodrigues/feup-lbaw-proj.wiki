@@ -854,6 +854,41 @@ CREATE TRIGGER cant_bid_auction_over
 </td></tr>
 </table>
 
+</td></tr>
+</table>
+
+<table>
+<tr><th>Trigger</th><th>TRIGGER05</th></tr>
+<tr><td>Description</td><td>A bid can only be placed on a private auction if the user placing it is a guest of that auction.</td></tr>
+<tr><td colspan="2">  
+
+```sql
+CREATE FUNCTION only_guests_can_bid() RETURNS TRIGGER AS
+$BODY$
+BEGIN
+    IF (
+        SELECT auctionType
+        FROM "auction"
+        WHERE id = NEW.auction_id
+    ) = 'Private' AND NEW.user_id NOT IN (
+        SELECT user_id FROM "auction_guest" WHERE auction_id = NEW.auction_id
+    ) THEN
+        RAISE EXCEPTION 'Bids can only be placed on private auctions by guests of that auction';
+    END IF;
+    RETURN NEW;
+END
+$BODY$
+LANGUAGE plpgsql;
+
+CREATE TRIGGER only_guests_can_bid
+    BEFORE INSERT OR UPDATE ON "bid"
+    FOR EACH ROW
+    EXECUTE PROCEDURE only_guests_can_bid();
+```
+
+</td></tr>
+</table>
+
 
 ### 4. Transactions
 
