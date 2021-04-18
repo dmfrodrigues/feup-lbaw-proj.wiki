@@ -881,7 +881,7 @@ $BODY$
 LANGUAGE plpgsql;
 
 CREATE TRIGGER only_guests_can_bid
-    BEFORE INSERT OR UPDATE ON "bid"
+    BEFORE INSERT OR UPDATE ON "bidding"
     FOR EACH ROW
     EXECUTE PROCEDURE only_guests_can_bid();
 ```
@@ -889,6 +889,32 @@ CREATE TRIGGER only_guests_can_bid
 </td></tr>
 </table>
 
+<table>
+<tr><th>Trigger</th><th>TRIGGER06</th></tr>
+<tr><td>Description</td><td>When a BuyerBan or AllBan is created, that user's bids are removed.</td></tr>
+<tr><td colspan="2">  
+
+```sql
+CREATE FUNCTION banned_bids() RETURNS TRIGGER AS
+$BODY$
+BEGIN
+    IF NEW.banType = 'BuyerBan' OR NEW.banType = 'AllBan' THEN
+        DELETE FROM "bidding" b
+        WHERE b.user = NEW.user
+    END IF;
+    RETURN NEW;
+END
+$BODY$
+LANGUAGE plpgsql;
+
+CREATE TRIGGER banned_bids
+    AFTER INSERT OR UPDATE ON "ban"
+    FOR EACH ROW
+    EXECUTE PROCEDURE banned_bids();
+```
+
+</td></tr>
+</table>
 
 ### 4. Transactions
 
