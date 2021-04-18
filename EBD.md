@@ -183,7 +183,7 @@ This artefact contains the physical schema of the database, the identification a
 | R12 | favorite_auction | thousands | hundreds per day | 
 | R13 | auction_comment | thousands | hundreds per day | 
 | R14 | ban | hundreds | units per month | 
-| R15 | bidding | thousands | hundreds per hour | 
+| R15 | bid | thousands | hundreds per hour | 
 
 
 #### 1.2. Frequent Queries
@@ -441,12 +441,12 @@ ORDER BY rank DESC;
 
 ```sql
 SELECT *
-FROM "bidding", "auction"
+FROM "bid", "auction"
 WHERE 
-    "bidding".amount = (
+    "bid".amount = (
                     SELECT MAX(amount) 
-                    FROM "bidding", "auction" 
-                    WHERE "bidding".auction = "auction".id)
+                    FROM "bid", "auction" 
+                    WHERE "bid".auction = "auction".id)
 ```
 
 </td></tr>
@@ -503,7 +503,7 @@ VALUES($user_id, $createdBy, $startTime, $endTime, $reason, $banType, $auction_i
 <tr><td colspan="2">  
 
 ```sql
-INSERT INTO "bidding" (user_id, auction_id, amount) 
+INSERT INTO "bid" (user_id, auction_id, amount) 
 VALUES($user_id, $auction_id , $amount)
 ```
 
@@ -517,7 +517,7 @@ VALUES($user_id, $auction_id , $amount)
 <tr><td colspan="2">  
 
 ```auction_guest
-INSERT INTO "bidding" (user_id, auction_id) 
+INSERT INTO "bid" (user_id, auction_id) 
 VALUES($user_id, $auction_id)
 ```
 
@@ -670,16 +670,16 @@ USING hash(model);
 <table>
 <tr><th>Index</th><th>IDX04</th></tr>
 <tr><td>Related Queries</td><td>SELECT15</td></tr>
-<tr><td>Relation</td><td>"bidding"</td></tr>
+<tr><td>Relation</td><td>"bid"</td></tr>
 <tr><td>Attribute</td><td>auction </td></tr>
 <tr><td>Type</td><td>Hash</td></tr>
 <tr><td>Cardinality</td><td>Medium</td></tr>
 <tr><td>Clustering</td><td>Yes</td></tr>
-<tr><td>Justification</td><td>Table "bidding" is very large and query SELECT15, used to get the current top bid of an auction, has to be fast because it's executed many times. Doesn't need range query support. Cardinality is medium so it's a good candidate for clustering.</td></tr>
+<tr><td>Justification</td><td>Table "bid" is very large and query SELECT15, used to get the current top bid of an auction, has to be fast because it's executed many times. Doesn't need range query support. Cardinality is medium so it's a good candidate for clustering.</td></tr>
 <tr><td colspan="2">  
 
 ```sql
-CREATE INDEX auctions_bids ON "bidding"
+CREATE INDEX auctions_bids ON "bid"
 USING hash(auction ); 
 ```
 
@@ -881,7 +881,7 @@ $BODY$
 LANGUAGE plpgsql;
 
 CREATE TRIGGER only_guests_can_bid
-    BEFORE INSERT OR UPDATE ON "bidding"
+    BEFORE INSERT OR UPDATE ON "bid"
     FOR EACH ROW
     EXECUTE PROCEDURE only_guests_can_bid();
 ```
@@ -899,7 +899,7 @@ CREATE FUNCTION banned_bids() RETURNS TRIGGER AS
 $BODY$
 BEGIN
     IF NEW.banType = 'BuyerBan' OR NEW.banType = 'AllBan' THEN
-        DELETE FROM "bidding" b
+        DELETE FROM "bid" b
         WHERE b.user = NEW.user
     END IF;
     RETURN NEW;
@@ -925,7 +925,7 @@ CREATE TRIGGER banned_bids
 CREATE FUNCTION removed_from_guest_list() RETURNS TRIGGER AS
 $BODY$
 BEGIN
-    DELETE FROM "bidding" b
+    DELETE FROM "bid" b
     WHERE 
         b.user = OLD.user AND
         b.auction = OLD.auction
