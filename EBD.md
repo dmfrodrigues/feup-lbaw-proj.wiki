@@ -892,7 +892,7 @@ CREATE TRIGGER only_guests_can_bid
 <table>
 <tr><th>Trigger</th><th>TRIGGER06</th></tr>
 <tr><td>Description</td><td>When a BuyerBan or AllBan is created, that user's bids are removed.</td></tr>
-<tr><td colspan="2">  
+<tr><td colspan="2">
 
 ```sql
 CREATE FUNCTION banned_bids() RETURNS TRIGGER AS
@@ -911,6 +911,33 @@ CREATE TRIGGER banned_bids
     AFTER INSERT OR UPDATE ON "ban"
     FOR EACH ROW
     EXECUTE PROCEDURE banned_bids();
+```
+
+</td></tr>
+</table>
+
+<table>
+<tr><th>Trigger</th><th>TRIGGER07</th></tr>
+<tr><td>Description</td><td>When a user is removed from a private auction's guest list, it's bids are also removed.</td></tr>
+<tr><td colspan="2">
+
+```sql
+CREATE FUNCTION removed_from_guest_list() RETURNS TRIGGER AS
+$BODY$
+BEGIN
+    DELETE FROM "bidding" b
+    WHERE 
+        b.user = OLD.user AND
+        b.auction = OLD.auction
+    RETURN NEW;
+END
+$BODY$
+LANGUAGE plpgsql;
+
+CREATE TRIGGER removed_from_guest_list
+    AFTER DELETE ON "auction_guest"
+    FOR EACH ROW
+    EXECUTE PROCEDURE removed_from_guest_list();
 ```
 
 </td></tr>
