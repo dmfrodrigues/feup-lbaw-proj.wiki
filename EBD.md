@@ -268,7 +268,7 @@ WHERE
 <tr><td>Frequency</td><td>Thousands per Day</td></tr>
 <tr><td colspan="2"> 
 
-```sql=
+```sql
 SELECT "auction".auction_name, "auction".endingTime, "vehicle_image".image 
 FROM "vehicle_image", "auction"
 WHERE
@@ -736,19 +736,19 @@ USING btree (endingTime);
 CREATE FUNCTION ban_user() RETURNS TRIGGER AS
 $BODY$
 BEGIN
-    IF banType = 'AuctionBan' THEN
+    IF NEW.banType = 'AuctionBan' THEN
         IF NOT EXISTS (
             SELECT * FROM "admin" WHERE "admin".id = NEW.createdBy 
             UNION
             SELECT * FROM "global_mod" WHERE "global_mod".id = NEW.createdBy
             UNION
-            SELECT user_id FROM "auction_mod" WHERE NEW.auction_id = "auction_mod.auction_id" AND "auction_mod".id = NEW.createdBy
+            SELECT user_id FROM "auction_mod" WHERE NEW.auction_id = "auction_mod".auction_id AND "auction_mod".user_id = NEW.createdBy
         ) THEN
-            RAISE EXCEPTION 'User must be banned my Authorised Mod or Admin';
-        ENDIF;
+            RAISE EXCEPTION 'User must be banned by Authorised Mod or Admin';
+        END IF;
     ELSE
         IF NOT EXISTS (SELECT * FROM "admin" WHERE "admin".id = NEW.createdBy) THEN
-            RAISE EXCEPTION 'User must be banned my Admin';
+            RAISE EXCEPTION 'User must be banned by Admin';
         END IF;
     END IF;
     RETURN NEW;
@@ -801,6 +801,7 @@ CREATE TRIGGER private_auction_guests
 ```sql
 CREATE FUNCTION cant_bid_own_auction() RETURNS TRIGGER AS
 $BODY$
+BEGIN
     IF NEW.user_id IN (
         SELECT "vehicle".owner
         FROM "auction"
@@ -810,6 +811,7 @@ $BODY$
         RAISE EXCEPTION 'Bid cannot be placed by auction owner';
     END IF;
     RETURN NEW;
+END
 $BODY$
 LANGUAGE plpgsql;
 
