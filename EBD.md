@@ -719,7 +719,7 @@ USING btree (endingTime);
 
 ```sql
  CREATE INDEX search_idx ON "auction"
- USING GIST (to_tsvector(auction_name || ' ' || brand || model))
+ USING GIST (to_tsvector('english', auction_name || ' ' || brand || model))
 ```
 
 </td></tr>
