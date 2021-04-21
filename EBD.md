@@ -718,8 +718,8 @@ USING btree (endingTime);
 <tr><td colspan="2">  
 
 ```sql
- CREATE INDEX search_idx ON "auction"
- USING GIST (search)
+CREATE INDEX search_idx ON "auction"
+USING GIST (search);
 ```
 
 </td></tr>
