@@ -948,8 +948,6 @@ CREATE TRIGGER removed_from_guest_list
 <tr><td>Description</td><td>Keeps TSVECTOR in sync.</td></tr>
 <tr><td colspan="2">
 
-to_tsvector ('english', NEW.auction_name || NEW.brand || NEW.model)
-
 ```sql
 CREATE FUNCTION update_fts() RETURN TRIGGER AS
 $BODY$
