@@ -29,7 +29,7 @@ Relation schemas are specified in the compact notation:
 | R03 | admin(<ins>id</ins> → user)                            |
 | R04 | seller(<ins>id</ins> → user)                           |
 | R05 | vehicle(<ins>id</ins>, owner → user **NN**, brand **NN**, model **NN**, condition CONDITION_T **NN**, year **NN** **CK** year ≤ year(now), horsepower **NN** **CK** horsepower ≥ 0, description) |
-| R06 | auction(<ins>id</ins>, auction_name **NN**, vehicle_id → vehicle **NN**, startingBid EUROCENTS **CK** startingBid ≥ 0, creationTime PASTTIMESTAMP, startingTime **CK** startingTime ≥ creationTime, endingTime **NN** **CK** endingTime ≥ startingTime + 1hour, auctionType AUCTIONTYPE_T **NN** **DF** 'Public') |
+| R06 | auction(<ins>id</ins>, auction_name **NN**, vehicle_id → vehicle **NN**, startingBid EUROCENTS **CK** startingBid ≥ 0, creationTime PASTTIMESTAMP, startingTime **CK** startingTime ≥ creationTime, endingTime **NN** **CK** endingTime ≥ startingTime + 1hour, auctionType AUCTIONTYPE_T **NN** **DF** 'Public', search TSVECTOR) |
 | R07 | auction_mod(<ins>auction_id</ins> → auction, <ins>user_id</ins> → user) |
 | R08 | image(<ins>id</ins>, path **NN**)                            |
 | R09 | invoice(<ins>id</ins>, user_id → user **NN**, createdOn PASTTIMESTAMP, vatNumber VATNUMBER_T, value EUROCENTS **CK** value ≥ 0, description **NN**) |
@@ -719,7 +719,7 @@ USING btree (endingTime);
 
 ```sql
  CREATE INDEX search_idx ON "auction"
- USING GIST (to_tsvector(auction_name || ' ' || brand || model))
+ USING GIST (search)
 ```
 
 </td></tr>
@@ -943,6 +943,43 @@ CREATE TRIGGER removed_from_guest_list
 </td></tr>
 </table>
 
+<table>
+<tr><th>Trigger</th><th>TRIGGER08</th></tr>
+<tr><td>Description</td><td>Keeps TSVECTOR in sync.</td></tr>
+<tr><td colspan="2">
+
+to_tsvector ('english', NEW.auction_name || NEW.brand || NEW.model)
+
+```sql
+CREATE FUNCTION update_fts() RETURN TRIGGER AS
+$BODY$
+BEGIN
+	IF TG_OP = 'INSERT' THEN
+		NEW.search = setweight(to_tsvector ('english', NEW.auction_name), 'A') || 
+                     setweight(to_tsvector ('english', NEW.brand), 'B') ||
+                     setweight(to_tsvector ('english', NEW.model), 'C');
+	END IF;
+	IF TG_OP = 'UPDATE' THEN
+		IF NEW.auction_name <> OLD.auction_name THEN
+			NEW.search = setweight(to_tsvector ('english', NEW.auction_name), 'A') || 
+                         setweight(to_tsvector ('english', NEW.brand), 'B') ||
+                         setweight(to_tsvector ('english', NEW.model), 'C');
+		ENDIF;
+	ENDIF;
+	RETURN NEW;
+END
+$BODY$
+LANGUAGE plpgsql;
+
+CREATE TRIGGER update_fts
+    BEFORE INSERT OR UPDATE ON "auction"
+    FOR EACH ROW
+    EXECUTE PROCEDURE update_fts();
+```
+
+</td></tr>
+</table>
+
 ### 4. Transactions
 
 <table>
@@ -1080,7 +1117,8 @@ CREATE TABLE "auction" (
     creationTime    PASTTIMESTAMP   ,
     startingTime    TIMESTAMP       NOT NULL CHECK (startingTime >= creationTime),
     endingTime      TIMESTAMP       NOT NULL CHECK (endingTime >= startingTime + INTERVAL '1 hour'),
-    auctionType     AUCTIONTYPE_T   NOT NULL DEFAULT 'Public'
+    auctionType     AUCTIONTYPE_T   NOT NULL DEFAULT 'Public',
+    search TSVECTOR
 );
 
 CREATE TABLE "auction_mod" (
