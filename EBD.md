@@ -641,8 +641,8 @@ USING hash(owner);
 <tr><td colspan="2">  
 
 ```sql
-CREATE INDEX auctions_comments ON "auction_comment"
-USING hash(auction); 
+CREATE INDEX auctions_comments ON "comment"
+USING hash(auction_id);
 ```
 
 </td></tr>
@@ -680,7 +680,7 @@ USING hash(model);
 
 ```sql
 CREATE INDEX auctions_bids ON "bid"
-USING hash(auction ); 
+USING hash(auction_id);
 ```
 
 </td></tr>
@@ -949,7 +949,7 @@ CREATE TRIGGER removed_from_guest_list
 <tr><td colspan="2">
 
 ```sql
-CREATE FUNCTION update_fts() RETURN TRIGGER AS
+CREATE FUNCTION update_fts() RETURNS TRIGGER AS
 $BODY$
 BEGIN
 	IF TG_OP = 'INSERT' THEN
@@ -962,8 +962,8 @@ BEGIN
 			NEW.search = setweight(to_tsvector ('english', NEW.auction_name), 'A') || 
                          setweight(to_tsvector ('english', NEW.brand), 'B') ||
                          setweight(to_tsvector ('english', NEW.model), 'C');
-		ENDIF;
-	ENDIF;
+		END IF;
+	END IF;
 	RETURN NEW;
 END
 $BODY$
