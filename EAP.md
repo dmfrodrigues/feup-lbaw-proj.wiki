@@ -34,7 +34,7 @@ The following table presents the several permission levels used for the access c
 | **SLR** | Seller | User with Seller Permissions |
 | **OWN** | Owner  | Owner of the content (e.g. own profile, own auction) |
 | **MOD** | Moderator | Moderator of the content (e.g. auction) |
-| **ADM** | Administartor | Administrator of website. |
+| **ADM** | Administrator | Administrator of website. |
 | **BAN** | Banned | User banned from website |
 
 ### 3. OpenAPI Specification
