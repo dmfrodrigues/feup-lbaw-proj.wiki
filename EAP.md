@@ -23,7 +23,7 @@ This specification adheres to the OpenAPI standard using YAML.
 
 ### 2. Permissions
 
-The following table presents the several permission levels used for the access conditions management.
+The following table presents the several permission levels used for access conditions management.
 
 |      |      |      |
 | ---- | ---- | ---- |
@@ -38,6 +38,12 @@ The following table presents the several permission levels used for the access c
 | **BAN** | Banned | User banned from website |
 
 ### 3. OpenAPI Specification
+
+This section includes the complete API specification in OpenAPI (YAML).
+
+Additionally, the OpenAPI YAML file is in the group's repository.
+
+You can also find Swagger generated documentation (for easy navigation) in the following link: [Swagger Docummentation](https://app.swaggerhub.com/apis/leonormsousa/TokyoDriftAuctionHouse/1.0-oas3)
 
 
 ## Revision history
