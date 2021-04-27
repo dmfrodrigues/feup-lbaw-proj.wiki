@@ -43,7 +43,7 @@ This section includes the complete API specification in OpenAPI (YAML).
 
 Additionally, the OpenAPI YAML file is in the group's repository.
 
-You can also find Swagger generated documentation (for easy navigation) in the following link: [Swagger Docummentation](https://app.swaggerhub.com/apis-docs/leonormsousa/TokyoDriftAuctionHouse/1.0-oas3)
+You can also find Swagger generated documentation (for easy navigation) in the following link: [Swagger Docummentation](https://app.swaggerhub.com/apis-docs/leonormsousa/TokyoDriftAuctionHouse/1.0)
 
 
 ## Revision history
