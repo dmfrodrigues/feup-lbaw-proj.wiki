@@ -1022,7 +1022,7 @@ The following user stories were implemented in the prototype:
 
 ### 2. Prototype
 
-The prototype is available at ------- TODO -------
+The prototype is available at http://lbaw2174.lbaw-prod.fe.up.pt/
 
 User Credentials:
 - Email: user@example.com
@@ -1037,10 +1037,10 @@ Changes made to the first submission:
 
 GROUP2174, 22/04/2021
 
-Diogo Miguel Ferreira Rodrigues, up201806429@fe.up.pt (Editor)
+Diogo Miguel Ferreira Rodrigues, up201806429@fe.up.pt
 
 João António Cardoso Vieira e Basto de Sousa, up201806613@fe.up.pt
 
-Leonor Martins de Sousa, up201705377@fe.up.pt
+Leonor Martins de Sousa, up201705377@fe.up.pt (Editor)
 
 Rafael Soares Ribeiro, up201806330@fe.up.pt
