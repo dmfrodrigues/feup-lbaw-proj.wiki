@@ -41,7 +41,7 @@ The following table presents the several permission levels used for access condi
 
 This section includes the complete API specification in OpenAPI (YAML).
 
-Additionally, the OpenAPI YAML file is in the group's repository.
+Additionally, the OpenAPI YAML file is in the [group's repository](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2174/-/blob/master/a7_openapi.yaml).
 
 You can also find Swagger generated documentation (for easy navigation) in the following link: [Swagger Docummentation](https://app.swaggerhub.com/apis-docs/leonormsousa/TokyoDriftAuctionHouse/1.0)
 
