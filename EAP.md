@@ -46,6 +46,69 @@ Additionally, the OpenAPI YAML file is in the group's repository.
 You can also find Swagger generated documentation (for easy navigation) in the following link: [Swagger Docummentation](https://app.swaggerhub.com/apis-docs/leonormsousa/TokyoDriftAuctionHouse/1.0)
 
 
+## A8: Vertical prototype
+
+The Vertical prototype has the main goal of serving as a first contact with the remaining technologies to be used in the project, allowing for a general architectural validation.
+
+### 1. Implemented Features
+
+#### 1.1 Implemented User Stories
+
+The following user stories were implemented in the prototype:
+
+| ID   | Name | Priority | Description |
+| ---- | ---- |   ----   |    ----     |
+| US01 | See Home | high | As a *Person*, I want to access the Home page, so that I can see a brief presentation of the website. |
+| US05 | Public auction info | high | As a Person, I want to see the public information of an auction so that I can see if it interests me, and sign in/sign-up to participate. |
+| US07 | See public profiles | low | As a *Person*, I want to see a public profile so that I can check who’s on the platform. |
+| US11 | Sign-up | high | As a *Visitor*, I want to register into the system, so that I can authenticate into the system. |
+| US12 | Sign-in | high | As a *Visitor*, I want to authenticate into the system, so that I can participate in auctions. |
+| US21 | Profile | high | As a *User*, I want to view and edit my profile, so that I can keep it updated. |
+| US22 | Others' profiles | high | As a *User*, I want to see the available data on another user so that I can better profile other people during auctions. |
+| US23 | Comment | high | As a *User*, I want to comment on a given auction, so that I can better engage with the seller/buyers in a long time frame. |
+| US24 | Logout | high | As a *User*, I want to logout, so that I can leave the system in a safe way. |
+
+#### 1.2 Implemented Web Resources
+
+**M01: Authentication and Individual Profile**
+
+| Web Resource Reference | URL |
+| ----  | ---- |
+| R101: Login Action        | POST /login       |
+| R102: Logout Action       | POST /logout      |
+| R103: Sign up Form        | /signup           |
+| R104: Sign up Action      | POST /signup      |
+| R105: View User Profile   | /users/{id}       |
+| R106: Edit Profile Action | PUT /users/{id}   |
+
+**M02: Auction**
+
+| Web Resource Reference | URL |
+| ----  | ---- |
+| R202: View Auction            | /auctions/{id} |
+| R205: View Create Auction Form| /auctions/new  |
+
+**M03: Bids, Comments & Favourites**
+
+| Web Resource Reference | URL |
+| ----  | ---- |
+| R302: Add Comment to Auction Action   | POST /auctions/{id}/comments |
+
+**M04: User and Auction Administration**
+| Web Resource Reference | URL |
+| ----  | ---- |
+| R402: Remove Comment Action | DELETE /auctions/{id}/comments/{comment_id} |
+
+### 2. Prototype
+
+The prototype is available at ------- TODO -------
+
+User Credentials:
+- Email: user@example.com
+- Password: 1234
+
+The code is available at https://git.fe.up.pt/lbaw/lbaw2021/lbaw2174/-/tree/master
+
 ## Revision history
 Changes made to the first submission:
 
