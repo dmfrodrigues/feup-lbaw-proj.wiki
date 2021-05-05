@@ -1,8 +1,5 @@
 # EAP: Architecture Specification and Prototype
 
-product vision
-
-
 ## A7: High-level architecture. Privileges. Web resources specification
 
 The architecture of the web application to develop is documented indicating the catalogue of resources and the properties of each resource, including references to the graphical interfaces, and the format of JSON responses.
