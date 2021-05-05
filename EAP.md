@@ -260,7 +260,21 @@ paths:
   /auctions:
     get:
       operationId: R201
-      summary: 'R201: List/Search Auctions'
+      summary: 'R201: List Auctions'
+      description: 'Show the auction edition form. Access: USR'
+      tags:
+        - 'M02: Auction'
+
+      responses:
+        '200':
+          description: 'Ok. Show [UI03](http://lbaw2174-piu.lbaw-prod.fe.up.pt/pages/search.php)'
+
+  # search auctions
+  /api/auctions:
+      /auctions:
+    get:
+      operationId: R202
+      summary: 'R202: Search Auctions'
       description: 'Show the auction edition form. Access: USR'
       tags:
         - 'M02: Auction'
@@ -323,7 +337,7 @@ paths:
 
       responses:
         '200':
-          description: 'Ok. Show [UI03](http://lbaw2174-piu.lbaw-prod.fe.up.pt/pages/search.php)'
+          description: 'Success'
           content:
             application/json:
               schema:
@@ -344,8 +358,8 @@ paths:
   /auctions/{id}:
     # view auction
     get:
-      operationId: R202
-      summary: 'R202: View Auction'
+      operationId: R203
+      summary: 'R203: View Auction'
       description: 'Show the individual auction. Access: USR, INV'
       tags:
         - 'M02: Auction'
@@ -363,8 +377,8 @@ paths:
 
     # delete auction
     delete:
-      operationId: R203
-      summary: 'R203: Delete Auction Action'
+      operationId: R204
+      summary: 'R204: Delete Auction Action'
       description: 'Processes the delete auction request. Access: OWN, ADM'
       tags:
         - 'M02: Auction'
@@ -393,8 +407,8 @@ paths:
     
     #edit auction
     put:
-      operationId: R204
-      summary: 'R204: Edit Auction Action'
+      operationId: R205
+      summary: 'R205: Edit Auction Action'
       description: 'Processes the auction edition form submission. Access: OWN'
       tags:
         - 'M02: Auction'
@@ -475,8 +489,8 @@ paths:
   #create auction
   /auctions/new:
     get:
-      operationId: R205
-      summary: 'R205: Create Auction'
+      operationId: R206
+      summary: 'R206: Create Auction'
       description: 'Show the auction creation form. Access: SLR'
       tags:
         - 'M02: Auction'
@@ -486,8 +500,8 @@ paths:
           description: 'Ok. Show [UI05](http://lbaw2174-piu.lbaw-prod.fe.up.pt/pages/create_auction.php)'
     
     post:
-      operationId: R206
-      summary: 'R206: Create Auction Action'
+      operationId: R207
+      summary: 'R207: Create Auction Action'
       description: 'Processes the new auction form submission. Access: SLR'
       tags:
         - 'M02: Auction'
