@@ -73,7 +73,7 @@
 | US02 | See About                 | M05 | high | **João**            | 0% | V |
 | US03 | See Contacts              | M05 | high | **João**            | 0% | V |
 | US04 | See ToS                   | M05 | high | **João**            | 0% | V |
-| US05 | Public auction info       | M02 | high | **Rafael**          | 80% | V (countdown)|
+| US05 | Public auction info       | M02 | high | **Rafael**          | 80% | V |
 | US06 | Search                    | M02 | high |                     | 0% |
 | US11 | Sign-up                   | M01 | high | **Leonor**, João    | 100% |
 | US12 | Sign-in                   | M01 | high | **João**, Leonor    | 100% |
@@ -128,7 +128,7 @@ Changes made to the first submission:
 
 1. ...
 
-GROUP2174, 18/03/2021
+GROUP2174, 27/05/2021
 
 Diogo Miguel Ferreira Rodrigues, up201806429@fe.up.pt
 
