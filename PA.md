@@ -70,14 +70,14 @@
 | US Identifier | Name | Module |  Priority | Team Members | State | Next Episode on LBAW|
 | ------------- | ---- | ------ | ------ | ------ | ------ | --- |
 | US01 | See Home                  | ??? | high | **João**            | 100% |
-| US02 | See About                 | M05 | high | **João**            | 0% | V |
-| US03 | See Contacts              | M05 | high | **João**            | 0% | V |
-| US04 | See ToS                   | M05 | high | **João**            | 0% | V |
-| US05 | Public auction info       | M02 | high | **Rafael**          | 80% | V |
+| US02 | See About                 | M05 | high | **João**            | 100% | V |
+| US03 | See Contacts              | M05 | high | **João**            | 100% | V |
+| US04 | See ToS                   | M05 | high | **João**            | 100% | V |
+| US05 | Public auction info       | M02 | high | **Rafael**          | 100% | V |
 | US06 | Search                    | M02 | high |                     | 0% |
 | US11 | Sign-up                   | M01 | high | **Leonor**, João    | 100% |
 | US12 | Sign-in                   | M01 | high | **João**, Leonor    | 100% |
-| US21 | Profile                   | M01 | high | **Diogo**, Rafael   | 70% | V |
+| US21 | Profile                   | M01 | high | **Diogo**, Rafael   | 100% | V |
 | US22 | Others' profiles          | M01 | high | **Rafael**, Diogo   | 100% |
 | US23 | Comment                   | M03 | high | **Diogo**, João     | 100% |
 | US24 | Logout                    | M01 | high | **João**            | 100% |
