@@ -82,7 +82,7 @@
 | US23 | Comment                   | M03 | high | **Diogo**, João     | 100% |
 | US24 | Logout                    | M01 | high | **João**            | 100% |
 | US25 | Favorite                  | M03 | high |                     | 0% |
-| US31 | Bid                       | M03 | high |                     | 0% |
+| US31 | Bid                       | M03 | high |                     | 40% | E |
 | US41 | Create auction            | M02 | high | **Leonor**          | 0% | V |
 | US51 | Edit auction              | M02 | high |                     | 0% |
 | US52 | Delete auction            | M02 | high |                     | 0% |
