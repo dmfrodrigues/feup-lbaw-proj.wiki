@@ -69,7 +69,7 @@
 
 | US Identifier | Name | Module |  Priority | Team Members | State | Next Episode on LBAW|
 | ------------- | ---- | ------ | ------ | ------ | ------ | --- |
-| US01 | See Home                  | ??? | high | **João**            | 100% |
+| US01 | See Home                  | --- | high | **João**            | 100% |
 | US02 | See About                 | M05 | high | **João**            | 100% | V |
 | US03 | See Contacts              | M05 | high | **João**            | 100% | V |
 | US04 | See ToS                   | M05 | high | **João**            | 100% | V |
