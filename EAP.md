@@ -14,8 +14,8 @@ This specification adheres to the OpenAPI standard using YAML.
 | **M01: Authentication and Individual Profile** | Web resources associated with authenticated and user profile, including the following features: sign-up; sign-in; logout; view and edit profile information. |
 | **M02: Auction** | Web resources associated with auctions, including the following features: view auction; create auction; edit auction; delete auction; list and search auctions. |
 | **M03: Bids, Comments & Favourites** | Web resources associated with the interaction of users with auctions through bids, comments and favourites lists, including the following features: add bid; add comment; list comments for an auction; add and remove auction to "Favourites". |
-| **M04: User and Auction Administration** | Web resources associted with user administration including the following features: delete comment; ban user from auction; remove buyer and/or seller permissions from user; ban user from website; deactivate auction; give mod permissions to user. |
-| **M05: Static Pages** | Web resources associted with static content including the following pages: About; Terms of Service; Error Page; Banned User Notice. |
+| **M04: User and Auction Administration** | Web resources associated with user administration including the following features: delete comment; ban user from auction; remove buyer and/or seller permissions from user; ban user from website; deactivate auction; give mod permissions to user. |
+| **M05: Static Pages** | Web resources associated with static content including the following pages: About; Terms of Service; Error Page; Banned User Notice. |
 
 
 ### 2. Permissions
@@ -40,7 +40,7 @@ This section includes the complete API specification in OpenAPI (YAML).
 
 Additionally, the OpenAPI YAML file is in the [group's repository](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2174/-/blob/master/a7_openapi.yaml).
 
-You can also find Swagger generated documentation (for easy navigation) in the following link: [Swagger Docummentation](https://app.swaggerhub.com/apis-docs/leonormsousa/TokyoDriftAuctionHouse/1.0)
+You can also find Swagger generated documentation (for easy navigation) in the following link: [Swagger Documentation](https://app.swaggerhub.com/apis-docs/leonormsousa/TokyoDriftAuctionHouse/1.0)
 
 ```yaml
 openapi: 3.0.0
@@ -499,7 +499,7 @@ paths:
                   description: 'Successful auction edition. Redirect to auction page.'
                   value: '/auctions/{id}'
                 302Failure:
-                  description: 'Failed to edit. Redirect to acution page.'
+                  description: 'Failed to edit. Redirect to action page.'
                   value: '/auctions/{id}'
 
   #create auction
