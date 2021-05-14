@@ -29,16 +29,16 @@ Relation schemas are specified in the compact notation:
 | R03 | admin(<ins>id</ins> → user)                            |
 | R04 | seller(<ins>id</ins> → user)                           |
 | R05 | vehicle(<ins>id</ins>, owner → user **NN**, brand **NN**, model **NN**, condition CONDITION_T **NN**, year **NN** **CK** year ≤ year(now), horsepower **NN** **CK** horsepower ≥ 0, description) |
-| R06 | auction(<ins>id</ins>, auction_name **NN**, vehicle_id → vehicle **NN**, startingBid EUROCENTS **CK** startingBid ≥ 0, creationTime PASTTIMESTAMP, startingTime **CK** startingTime ≥ creationTime, endingTime **NN** **CK** endingTime ≥ startingTime + 1hour, auctionType AUCTIONTYPE_T **NN** **DF** 'Public', search TSVECTOR) |
+| R06 | auction(<ins>id</ins>, auction_name **NN**, vehicle_id → vehicle **NN**, startingBid EURO_T **CK** startingBid ≥ 0, creationTime PASTTIMESTAMP, startingTime **CK** startingTime ≥ creationTime, endingTime **NN** **CK** endingTime ≥ startingTime + 1hour, auctionType AUCTIONTYPE_T **NN** **DF** 'Public', search TSVECTOR) |
 | R07 | auction_mod(<ins>auction_id</ins> → auction, <ins>user_id</ins> → user) |
 | R08 | image(<ins>id</ins>, path **NN**)                            |
-| R09 | invoice(<ins>id</ins>, user_id → user **NN**, createdOn PASTTIMESTAMP, vatNumber VATNUMBER_T, value EUROCENTS **CK** value ≥ 0, description **NN**) |
+| R09 | invoice(<ins>id</ins>, user_id → user **NN**, createdOn PASTTIMESTAMP, vatNumber VATNUMBER_T, value EURO_T **CK** value ≥ 0, description **NN**) |
 | R10 | vehicle_image(<ins>vehicle_id</ins> → vehicle, <ins>image_id</ins> → image, sequence_number **NN** **CK** sequence_number ≥ 0) **UK**(vehicle, sequence_number) |
 | R11 | auction_guest(<ins>user_id</ins> → User, <ins>auction_id</ins> → auction) |
 | R12 | favorite_auction(<ins>user_id</ins> → user, <ins>auction_id</ins> → auction) |
 | R13 | comment(<ins>id</ins>, user_id → user **NN**, auction → auction **NN**, time NowTimeStamp **CK** time ≤ now, content **NN**) |
 | R14 | ban(<ins>id</ins>, user_id → user **NN**, createdBy → user **NN**, createdOn PASTTIMESTAMP, startTime FUTURETIMESTAMP **CK** startTime ≥ createdOn, endTime FUTURETIMESTAMP **CK** end > start, reason **NN**, banType BANTYPE_T **NN**, auction_id → auction)  **CK** (banType = 'AuctionBan' ⇔ auction_id ≠ **NULL**) |
-| R15 | bid(<ins>id</ins>, user_id → user **NN**, auction_id → auction **NN**, amount EUROCENTS **CK** amount > 0, createdOn PASTTIMESTAMP) **CK** user ≠ auction.vehicle.user **CK** createdOn < auction.endingTime |
+| R15 | bid(<ins>id</ins>, user_id → user **NN**, auction_id → auction **NN**, amount EURO_T **CK** amount > 0, createdOn PASTTIMESTAMP) **CK** user ≠ auction.vehicle.user **CK** createdOn < auction.endingTime |
 
 ### 2. Domains
 
@@ -47,8 +47,8 @@ Specification of additional domains:
 | Domain Name     | Domain Specification                                                           |
 |-----------------|--------------------------------------------------------------------------------|
 | PASTTIMESTAMP   | TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP CHECK(VALUE <= CURRENT_TIMESTAMP) |
-| FUTURETIMESTAMP | TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP |
-| EUROCENTS       | INTEGER NOT NULL                                                               |
+| FUTURETIMESTAMP | TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP                                   |
+| EURO_T          | NUMERIC(17, 2) NOT NULL                                                        |
 | EMAIL_T         | TEXT CHECK(VALUE LIKE '_%@_%.__%')                                             |
 | CONDITION_T     | ENUM ('Mint', 'Clean', 'Average', 'Rough')                                     |
 | AUCTIONTYPE_T   | ENUM ('Public', 'Private')                                                     |
@@ -1036,7 +1036,7 @@ COMMIT;
 ```sql
 DROP DOMAIN IF EXISTS PASTTIMESTAMP     CASCADE;
 DROP DOMAIN IF EXISTS FUTURETIMESTAMP   CASCADE;
-DROP DOMAIN IF EXISTS EUROCENTS         CASCADE;
+DROP DOMAIN IF EXISTS EURO_T            CASCADE;
 DROP DOMAIN IF EXISTS EMAIL_T           CASCADE;
 DROP DOMAIN IF EXISTS VATNUMBER_T       CASCADE;
 DROP TYPE   IF EXISTS CONDITION_T       CASCADE;
@@ -1061,7 +1061,7 @@ DROP TABLE IF EXISTS "bid"                  CASCADE;
 
 CREATE DOMAIN   PASTTIMESTAMP   AS TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP CHECK(VALUE <= CURRENT_TIMESTAMP);
 CREATE DOMAIN   FUTURETIMESTAMP AS TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP;
-CREATE DOMAIN   EUROCENTS       AS INTEGER      NOT NULL;
+CREATE DOMAIN   EURO_T          AS INTEGER      NOT NULL;
 CREATE DOMAIN   EMAIL_T         AS TEXT         CHECK(VALUE LIKE '_%@_%.__%');
 CREATE DOMAIN   VATNUMBER_T     AS CHAR(16);
 CREATE TYPE     CONDITION_T     AS ENUM ('Mint', 'Clean', 'Average', 'Rough');
@@ -1113,7 +1113,7 @@ CREATE TABLE "auction" (
     id              SERIAL          PRIMARY KEY,
     auction_name    TEXT            NOT NULL,
     vehicle_id      INTEGER         NOT NULL REFERENCES "vehicle"(id),
-    startingBid     EUROCENTS       CHECK (startingBid >= 0),
+    startingBid     EURO_T          CHECK (startingBid >= 0),
     creationTime    PASTTIMESTAMP   ,
     startingTime    TIMESTAMP       NOT NULL CHECK (startingTime >= creationTime),
     endingTime      TIMESTAMP       NOT NULL CHECK (endingTime >= startingTime + INTERVAL '1 hour'),
@@ -1132,7 +1132,7 @@ CREATE TABLE "invoice" (
     user_id     INTEGER         NOT NULL REFERENCES "user"(id),
     createdOn   PASTTIMESTAMP   ,
     vatNumber   VATNUMBER_T     ,
-    value       EUROCENTS       CHECK(value >= 0),
+    value       EURO_T          CHECK(value >= 0),
     description TEXT            NOT NULL
 );
 
@@ -1181,7 +1181,7 @@ CREATE TABLE "bid" (
     id          SERIAL          PRIMARY KEY,
     user_id     INTEGER         REFERENCES "user"(id) NOT NULL,
     auction_id  INTEGER         REFERENCES "auction"(id) NOT NULL,
-    amount      EUROCENTS       CHECK (amount > 0),
+    amount      EURO_T          CHECK (amount > 0),
     createdOn   PASTTIMESTAMP
 );
 ```
