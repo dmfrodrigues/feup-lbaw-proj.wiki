@@ -70,22 +70,22 @@
 | US Identifier | Name | Module |  Priority | Team Members | State | Next Episode on LBAW|
 | ------------- | ---- | ------ | ------ | ------ | ------ | --- |
 | US01 | See Home                  | --- | high | **João**            | 100% |
-| US02 | See About                 | M05 | high | **João**            | 100% | V |
-| US03 | See Contacts              | M05 | high | **João**            | 100% | V |
-| US04 | See ToS                   | M05 | high | **João**            | 100% | V |
-| US05 | Public auction info       | M02 | high | **Rafael**          | 100% | V |
+| US02 | See About                 | M05 | high | **João**            | 100% |
+| US03 | See Contacts              | M05 | high | **João**            | 100% |
+| US04 | See ToS                   | M05 | high | **João**            | 100% |
+| US05 | Public auction info       | M02 | high | **Rafael**          | 100% |
 | US06 | Search                    | M02 | high |                     | 0% |
 | US11 | Sign-up                   | M01 | high | **Leonor**, João    | 100% |
 | US12 | Sign-in                   | M01 | high | **João**, Leonor    | 100% |
-| US21 | Profile                   | M01 | high | **Diogo**, Rafael   | 100% | V |
+| US21 | Profile                   | M01 | high | **Diogo**, Rafael   | 100% |
 | US22 | Others' profiles          | M01 | high | **Rafael**, Diogo   | 100% |
 | US23 | Comment                   | M03 | high | **Diogo**, João     | 100% |
 | US24 | Logout                    | M01 | high | **João**            | 100% |
-| US25 | Favorite                  | M03 | high |                     | 0% |
-| US31 | Bid                       | M03 | high |                     | 100% | E |
-| US41 | Create auction            | M02 | high | **Leonor**          | 0% | V |
-| US51 | Edit auction              | M02 | high |                     | 0% |
-| US52 | Delete auction            | M02 | high |                     | 0% |
+| US25 | Favorite                  | M03 | high | **Leonor**          | 100% |
+| US31 | Bid                       | M03 | high | **Diogo**, Rafael   | 100% |
+| US41 | Create auction            | M02 | high | **Leonor**          | 100% |
+| US51 | Edit auction              | M02 | high | **João**, Rafael    | 100% |
+| US52 | Delete auction            | M02 | high | **Leonor**          | 100% |
 | US61 | Delete comment            | M03 | high |                     | 0% |
 | US62 | Ban user from auction     | M04 | high |                     | 0% |
 | US71 | Delete any comment        | M04 | high |                     | 0% |
