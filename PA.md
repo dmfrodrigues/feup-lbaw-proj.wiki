@@ -25,7 +25,7 @@ docker run -it -p 8000:80 -e DB_DATABASE=lbaw2174 -e DB_USERNAME=lbaw2174 -e DB_
 
 #### 2.1. Administration Credentials
 
-> Administration URL: URL  
+Administration URL: http://lbaw2174.lbaw-prod.fe.up.pt/moderator
 
 | Username | Password |
 | -------- | -------- |
