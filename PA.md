@@ -177,12 +177,12 @@ Changes made to the first submission:
 
 1. ...
 
-GROUP2174, 27/05/2021
+GROUP2174, 10/06/2021
 
 Diogo Miguel Ferreira Rodrigues, up201806429@fe.up.pt
 
 João António Cardoso Vieira e Basto de Sousa, up201806613@fe.up.pt
 
-Leonor Martins de Sousa, up201705377@fe.up.pt
+Leonor Martins de Sousa, up201705377@fe.up.pt (Editor)
 
 Rafael Soares Ribeiro, up201806330@fe.up.pt
