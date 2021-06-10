@@ -94,11 +94,21 @@ $validator = Validator::make($request->all(),
 Accessibility results: 14/18
 Usability results: 23/28  
 
-The PDF files are included in the submitted ZIP file on Moodle.
+[Usability.pdf](uploads/741e1c4f757c3d3b4772067186c8d82e/Usability.pdf)
+
+[Accessibility.pdf](uploads/04f05e34a41f1d95120c86790793f6f0/Accessibility.pdf)
 
 ### 6. HTML & CSS Validation
 
-There were some errors in the main pages' HTML and CSS validations. Results are in the PDF files included in the submitted ZIP file on moodle. 
+There were some errors in the main pages' HTML and CSS validations. Results are in the PDF files included.
+
+[HTMLHomepage.pdf](uploads/4c8b1241578a64cba2f05fb787be8f34/HTMLHomepage.pdf)
+
+[HTMLProfile.pdf](uploads/ed6d83780c39b6128ece9e634fb31876/HTMLProfile.pdf)
+
+[CSSAuction.pdf](uploads/1f7d6b16fb17d5ddf8bdd47aad5605b9/CSSAuction.pdf)
+
+[CSSHomepage.pdf](uploads/0591ba367ff419ee79986fbeb1ae053c/CSSHomepage.pdf)
 
 ### 7. Revisions to the Project
 
