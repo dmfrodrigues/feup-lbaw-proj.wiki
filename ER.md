@@ -90,6 +90,7 @@ Actors are represented in Figure 1 and described in Table 1.
 | US26 | Become seller | medium | As a *User*, I want to become a seller, by paying a monthly fee, so that I can create new auctions.
 | US27 | Privacy of Profile | low | As a *User*, I want to make my profile private or public, so that I can control who sees my information.
 | US28 | Chat | low | As a *User*, I want to chat in real-time with other people at an auction so that I can better engage with the seller/buyers.
+| US29 | Reset password | high | As a *User*, I want to reset my password so that I can regain access to my account after forgetting the old password. |
 
 **Table 4.** User’s user stories
 

@@ -153,6 +153,7 @@ We used the following libraries and frameworks:
 | US82 | Delete Account            | M04 | high | **Diogo**, Leonor       | 100% |
 | US83 | Change Account Type       | M04 | high | **Rafael**, Leonor      | 100% |
 | US26 | Become seller             | M04 | medium |                       | 0% |
+| US29 | Reset password            | M01 | medium | **Diogo**             | 100% |
 | US63 | Deactivate auction        | M04 | medium |                       | 0% |
 | US84 | Change Pages              | M05 | medium |                       | 0% |
 
